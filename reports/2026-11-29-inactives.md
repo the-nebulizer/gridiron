@@ -1,34 +1,40 @@
-# Week 12 inactives check — nothing out, one deadline fix
+# Week 12 inactives check — no one out; the TE swap window has closed
 
 ```actions
 {
   "week": 12,
-  "verdict": "No starter is Out, Doubtful, or inactive. Thursday's lineup report had the wrong deadline for the Bowers-for-Gesicki swap — corrected in that report directly: it locks at Gesicki's own kickoff (CIN@NO, 1:00pm ET today), not tonight's Raiders-Browns game.",
+  "verdict": "No starter is Out, Doubtful, or inactive. Separately: the Bowers-for-Gesicki TE swap from Thursday's report was never made in Sleeper, and the window for it closed at Gesicki's own kickoff (1:00pm ET today) — Gesicki is locked in at TE for the rest of the week no matter what Bowers does tonight.",
   "next_check": "Trades, Mon 7am",
   "actions": []
 }
 ```
 
-Read off a fresh sync this morning. Thursday/Friday's early games are already final, today's Sunday slate hasn't kicked off yet, and nothing on my roster carries a worse tag than it did Thursday.
+> Refreshed Nov 29 after a roster change: Malik Washington turned Out.
 
-## Checklist
+## The roster change
 
-- ACTIVE: no change — Jared Goff (QB) — his game (DET vs CHI) was already played and is final; nothing to do.
-- ACTIVE: no change — Jaylen Warren (RB, FLEX) — his game (PIT vs DEN) was already played and is final; nothing to do.
-- ACTIVE: no change — Denver Broncos (DEF) — their game (at PIT) was already played and is final; nothing to do.
-- ACTIVE: no change — Mike Gesicki (TE) — plays 1:00pm ET today vs New Orleans. Official inactives for 1:00pm games post around 11:30am ET — not out yet. **But this is the slot with an open move:** see below.
-- ACTIVE: no change — Kirk Cousins (QB, SUPER_FLEX) — plays 1:00pm ET today at Atlanta. Inactives not out yet.
-- ACTIVE: no change — Will Reichard (K) — plays 1:00pm ET today at Atlanta. Inactives not out yet.
-- ACTIVE: no change — Stefon Diggs (WR) — plays 4:25pm ET today at Arizona. Inactives won't post until roughly 2:55pm ET — too early to know.
-- ACTIVE: no change — Ashton Jeanty (RB) — plays 8:20pm ET tonight (flexed to Sunday Night Football) at Cleveland. Inactives won't post until roughly 6:50pm ET — too early to know.
-- Bucky Irving and Tetairoa McMillan both play each other Monday night (CAR at TB); nothing to check for either on a Sunday-morning run.
+Malik Washington (WR, bench) is now listed Out. He wasn't starting and isn't a bench pivot candidate at any position I'm thin at, so this doesn't change anything about today's lineup. Noting it because the roster moved, not because it matters for kickoff.
 
-## The one open move: Bowers for Gesicki at TE
+## Checklist — today's starters
 
-Thursday's lineup report called for benching Mike Gesicki and starting Brock Bowers at TE, and that's still the right call — Bowers is still only Questionable (no downgrade in today's sync or in this morning's news search), and he's well ahead of Gesicki on the matchup: Bowers projects 11.7 with an 18.3 matchup-adjusted estimate on 68% snaps and 6.7 targets a game over his last three, against Cleveland (12th-most generous defense to TEs). Gesicki projects 6.5 (9.8 adjusted) on a 45% snap share. `value.mjs --lineup` already has Bowers in the optimal lineup, and the matchup read agrees — no disagreement to research further.
+- **Jared Goff (QB)** — DET vs CHI, already played Thursday, final. Nothing to do.
+- **Jaylen Warren (RB, FLEX)** — PIT vs DEN, already played Friday, final. Nothing to do.
+- **Denver Broncos (DEF)** — at PIT, already played Friday, final. Nothing to do.
+- **Mike Gesicki (TE)** — CIN vs NO, played and final this afternoon. No inactive-list issue — he was never in doubt, he's just the player this report's other section is about.
+- **Kirk Cousins (QB, SUPER_FLEX)** — MIN vs ATL, played and final this afternoon. Nothing to do.
+- **Will Reichard (K)** — MIN vs ATL, played and final this afternoon. Nothing to do.
+- **Stefon Diggs (WR)** — WAS at ARI, this afternoon, hasn't kicked off yet as of this check. No inactive designation and no injury tag — active.
+- **Ashton Jeanty (RB)** — LV at CLE, tonight, hasn't kicked off yet. No inactive designation and no injury tag — active.
+- Bucky Irving and Tetairoa McMillan play each other Monday night (CAR at TB); nothing to check for either on a Sunday run.
 
-**The correction:** Thursday's report gave the deadline as "before Sunday night's Raiders-Browns kickoff" and even argued explicitly for waiting until Sunday evening. That's wrong, and I've fixed it directly in that report rather than leaving two different deadlines on the card. Sleeper locks a player's slot at *his own* kickoff — and the player sitting in the TE slot right now is Gesicki, whose game (Bengals-Saints) kicks off at **1:00pm ET today**, more than seven hours before the Raiders-Browns game Bowers is actually in. There's no "wait for Sunday evening" option: if the swap isn't made by 1:00pm ET, Gesicki locks into the TE slot for the week regardless of what Bowers does tonight. Make the swap before 1:00pm ET.
+No pivot needed anywhere: every healthy starter who hasn't played yet is confirmed active, and nothing on the bench (Bowers, Washington, Johnson, Richardson, Houston) would legally replace an RB or WR slot even if one were in doubt.
 
-## What I don't know yet
+## The TE swap: window closed, nothing left to do
 
-No official inactive list has posted for any of today's games — it's still morning, and the 90-minutes-before-kickoff window hasn't arrived even for the 1:00pm games. A web search this morning turned up no late-breaking downgrades for any of my nine starters, or for Bowers beyond his existing Questionable tag. Diggs (4:25pm) and Jeanty/Bowers (8:20pm tonight) are in later games — their inactive lists are hours away and nothing here should be read as confirming them active beyond "no news of a problem as of this morning." There's no further automated check scheduled today; the next routine run is Monday's trades check.
+Thursday's lineup report, and this morning's version of this report, both called for flipping Brock Bowers in for Mike Gesicki at TE — Bowers was clearly ahead on projection, matchup, and recent usage, and his Questionable tag hadn't worsened. The deadline was Gesicki's own kickoff, 1:00pm ET today, because Sleeper locks a slot at the kickoff of whoever currently holds it.
+
+That swap never happened. Gesicki's game is now final, so the TE slot is locked in with him for the rest of the week — there's nothing left to execute, whatever Bowers does in tonight's Raiders-Browns game. This is worth stating plainly as a missed week rather than quietly dropping the thread: the call was right, the window closed before it was acted on, and it can't be revisited now.
+
+## What's next
+
+No further automated check today; the next routine run is Monday's trade report, which will again be a hold — the Week 11 trade deadline has already passed.

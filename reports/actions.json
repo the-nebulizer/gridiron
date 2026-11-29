@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-11-29T15:18:42.565Z",
+  "compiled_at": "2026-11-29T21:13:17.649Z",
   "season": "2026",
   "week": 12,
   "games_have_started": true,
@@ -29,63 +29,37 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-11-28-waivers.md",
+      "report": "2026-11-29-waivers.md",
       "week": 12,
-      "verdict": "Nothing to claim. The free-agent pool is open first-come-first-serve right now (post-Wednesday-run window), and nothing on it clears the bar for a roster spot I don't have — bench is full and the only open question (TE) is a lineup call, not a waiver one.",
+      "verdict": "Hold. Nothing on the wire clears the bar for a roster spot I don't have, and this week's streamed kicker and defense are both already locked in as final.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-11-28T00:15:07.000Z"
+      "written_at": "2026-11-29T21:12:52.892Z"
     },
     "lineup": {
-      "report": "2026-11-28-lineup.md",
+      "report": "2026-11-29-lineup.md",
       "week": 12,
-      "verdict": "Put Brock Bowers back in at TE and bench Mike Gesicki. Bowers is still only Questionable, not downgraded further, and he's well clear of Gesicki on the numbers, the matchup, and recent usage.",
-      "next_check": "Inactives, Sun 10am",
+      "verdict": "Hold the lineup as set. Thursday's call to flip Brock Bowers in for Mike Gesicki at TE never got made in Sleeper, and the window for it closed at Gesicki's own kickoff this afternoon — he's locked in at TE for the rest of the week regardless of tonight's game. Everything else is already the right call or already final.",
+      "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-11-29T15:18:15.350Z"
+      "written_at": "2026-11-29T21:12:35.932Z"
     },
     "trades": {
-      "report": "2026-11-28-trades.md",
+      "report": "2026-11-29-trades.md",
       "week": 12,
-      "verdict": "Hold. The trade deadline (Week 11) passed last week — no trade can be made for the rest of the season.",
+      "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be made for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-11-28T00:15:07.000Z"
+      "written_at": "2026-11-29T21:12:57.468Z"
     },
     "inactives": {
       "report": "2026-11-29-inactives.md",
       "week": 12,
-      "verdict": "No starter is Out, Doubtful, or inactive. Thursday's lineup report had the wrong deadline for the Bowers-for-Gesicki swap — corrected in that report directly: it locks at Gesicki's own kickoff (CIN@NO, 1:00pm ET today), not tonight's Raiders-Browns game.",
+      "verdict": "No starter is Out, Doubtful, or inactive. Separately: the Bowers-for-Gesicki TE swap from Thursday's report was never made in Sleeper, and the window for it closed at Gesicki's own kickoff (1:00pm ET today) — Gesicki is locked in at TE for the rest of the week no matter what Bowers does tonight.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-11-29T15:18:37.102Z"
+      "written_at": "2026-11-29T21:13:12.216Z"
     }
   },
-  "actions": [
-    {
-      "id": "lineup:start:11604",
-      "source": "lineup",
-      "report": "2026-11-28-lineup.md",
-      "kind": "start",
-      "week": 12,
-      "player": "11604",
-      "name": "Brock Bowers",
-      "pos": "TE",
-      "team": "LV",
-      "slot": "TE",
-      "for": "4993",
-      "for_name": "Mike Gesicki",
-      "consumes": [
-        "4993",
-        "11604"
-      ],
-      "urgency": "before_kickoff",
-      "deadline_label": "before Sun 1:00pm ET",
-      "why": "Bowers projects 12.0 (18.3 matchup-adjusted on 68% snaps/6.7 targets over his last three) vs Gesicki's 6.6 (9.8 adjusted); his tag hasn't moved past Questionable.",
-      "case": {
-        "starts": "Brock Bowers in at TE, Mike Gesicki to the bench",
-        "need": "Mike Gesicki: healthy, CIN bye W6"
-      }
-    }
-  ]
+  "actions": []
 }
