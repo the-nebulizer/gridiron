@@ -33,7 +33,7 @@
 import { readFile, writeFile, readdir, stat } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { SLOT_ELIGIBILITY, buildOutlook } from './outlook.mjs';
-import { moveValue, swapTable, tradeValue } from './value-core.mjs';
+import { moveValue, swapTable, tradeValue, CURRENT_WEEK_OUT } from './value-core.mjs';
 import { denialRow, candidatePool } from './denial-core.mjs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -654,6 +654,20 @@ function pointsLine(v) {
   return `${signed(v.this_week)} this week · ${signed(v.rest_of_season)} rest of season · ${signed(v.playoffs)} playoffs`;
 }
 
+// A claim that drops a player who is already tagged Out is a replacement, not
+// depth (2026-11-30: Malik Washington went down with a knee injury, and the
+// outlook, which still counts him as an active WR, called the WR slot covered).
+// The positions that are thin or uncovered once he is gone — empty when the
+// dropped player is healthy, because then the swap really is depth for depth.
+export function positionsThinAfterReplacing(snapshot, dropId) {
+  if (!dropId) return [];
+  const me = snapshot.teams.find((t) => t.roster_id === snapshot.my_roster_id);
+  const p = [...(me?.starters ?? []), ...(me?.bench ?? []), ...(me?.reserve ?? [])].filter(Boolean).find((x) => x.id === dropId);
+  if (!p || !CURRENT_WEEK_OUT.test(p.injury_status ?? '')) return [];
+  const shape = buildOutlook(snapshot, { drop: [dropId] }).roster_shape;
+  return [...new Set([...(shape.thin_positions ?? []), ...(shape.no_cover_positions ?? [])])];
+}
+
 // The numbers behind a move and the refusals they justify. Exported for the
 // suite. `out` is the built action.
 export function pointsFindings(out, snapshot, index) {
@@ -725,7 +739,7 @@ export function pointsFindings(out, snapshot, index) {
       // slots, the backup-QB claim could only be filed as a "block"). The
       // lineup model scores a backup at zero by construction, so the test is
       // the outlook's own re-solved answer, not points.
-      const noCover = snapshot.outlook?.roster_shape?.no_cover_positions ?? [];
+      const noCover = [...new Set([...(snapshot.outlook?.roster_shape?.no_cover_positions ?? []), ...positionsThinAfterReplacing(snapshot, out.drop)])];
       if (!noCover.includes(out.pos)) {
         fails.push(`purpose "cover" for ${out.name}: ${out.pos} isn't a no-cover position (the outlook says losing one ${out.pos} doesn't break the lineup: no-cover is ${noCover.join(', ') || 'nothing'}), so this is depth, priced like depth`);
       }
@@ -1145,7 +1159,8 @@ async function validateAndBuildAction(action, i, snapshot, index, problems, opts
       if (live && action.mode === 'waiver' && Number.isInteger(out.faab) &&
           (out.displaces === null || out.displaces_missing) &&
           !baseline.roster_shape.thin_positions.includes(resolved.pos) &&
-          !(baseline.roster_shape.no_cover_positions ?? []).includes(resolved.pos)) {
+          !(baseline.roster_shape.no_cover_positions ?? []).includes(resolved.pos) &&
+          !positionsThinAfterReplacing(snapshot, action.drop).includes(resolved.pos)) {
         const me = snapshot.teams.find((t) => t.roster_id === myId);
         const cap = Math.floor((me?.faab_remaining ?? 0) * DEPTH_BID_CAP);
         if (out.faab > cap) {

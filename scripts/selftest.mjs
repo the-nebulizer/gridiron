@@ -15,7 +15,7 @@ import vm from 'node:vm';
 import { buildOutlook, SLOT_ELIGIBILITY, fillSlots } from './outlook.mjs';
 import { streamOptions, streamSeason, parseOpponent } from './stream.mjs';
 import { matchupSheet } from './matchups.mjs';
-import { lifecycleState, buildIndex, freeAgencyIsOpen, pointsFindings } from './actions.mjs';
+import { lifecycleState, buildIndex, freeAgencyIsOpen, pointsFindings, positionsThinAfterReplacing } from './actions.mjs';
 import { denialRow, bidHistory } from './denial-core.mjs';
 import { leagueFacts, diffFacts, describeDiff, pickNewLeague, buildLeagueBlock } from './league-facts.mjs';
 import { scoreLine, bestLineup, weekPoints, moveValue, swapTable, dropTable, defenseAllowed, matchupAdjusted, lineupWithMatchups, tradeValue } from './value-core.mjs';
@@ -2970,6 +2970,14 @@ console.log('\ndenial — block / trade-chip / contested');
   const notThin = { ...claimed, outlook: { roster_shape: { no_cover_positions: ['K'] } } };
   const cov2 = pointsFindings({ ...bid, purpose: 'cover' }, notThin, buildIndex(notThin));
   check('...and is refused at a position that has cover, as depth priced like depth', cov2.fails.some((f) => /isn't a no-cover position/.test(f)), cov2.fails.join(' | '));
+  // 2026-11-30: a WR tagged Out with a knee injury still counted as an active body, so the WR
+  // claim replacing him looked like depth. A claim that drops an Out player is a replacement.
+  const hurt = structuredClone(claimed);
+  hurt.teams[0].starters = hurt.teams[0].starters.map((p) => (p && p.id === 'mr2' ? { ...p, injury_status: 'Out' } : p));
+  check('dropping an Out running back leaves RB thin: the claim replacing him is not depth',
+    positionsThinAfterReplacing(hurt, 'mr2').includes('RB'), JSON.stringify(positionsThinAfterReplacing(hurt, 'mr2')));
+  check('dropping a healthy player is depth for depth, so nothing is exempted',
+    positionsThinAfterReplacing(claimed, 'mr2').length === 0, JSON.stringify(positionsThinAfterReplacing(claimed, 'mr2')));
 }
 
 // ---- season rollover and rules drift ---------------------------------------
