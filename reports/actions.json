@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-11-30T00:13:51.506Z",
+  "compiled_at": "2026-11-30T12:03:20.932Z",
   "season": "2026",
   "week": 12,
   "games_have_started": true,
@@ -34,7 +34,7 @@
       "verdict": "Hold. Bowers turning Out is a bench update, not a waiver matter — nothing on the wire clears the bar, and this week's streamed kicker and defense are both already final.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-11-30T00:13:29.752Z"
+      "written_at": "2026-11-30T00:14:01.000Z"
     },
     "lineup": {
       "report": "2026-11-30-lineup.md",
@@ -42,15 +42,15 @@
       "verdict": "Hold the lineup. Brock Bowers is now ruled Out for tonight's Raiders-Browns game, which closes the loop on Thursday's bench call without changing anything else tonight.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-11-30T00:13:04.780Z"
+      "written_at": "2026-11-30T00:14:01.000Z"
     },
     "trades": {
       "report": "2026-11-30-trades.md",
       "week": 12,
-      "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be made for the rest of the season.",
+      "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-11-30T00:13:34.920Z"
+      "written_at": "2026-11-30T12:03:16.044Z"
     },
     "inactives": {
       "report": "2026-11-30-inactives.md",
@@ -58,7 +58,7 @@
       "verdict": "No starter is Out, Doubtful, or inactive. Brock Bowers (bench TE) turned Out ahead of tonight's Raiders-Browns game, but he wasn't going to play regardless — Thursday's swap into his spot was never made, and that window had already closed Sunday afternoon.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-11-30T00:13:46.236Z"
+      "written_at": "2026-11-30T00:14:01.000Z"
     }
   },
   "actions": []
