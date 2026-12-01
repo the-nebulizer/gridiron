@@ -1,6 +1,6 @@
 {
-  "fingerprint": "52db04419bdfd4f26c9f248dcec09b1126c0bd2c9a890db20cd739b90c70c66e",
-  "updated_at": "2026-11-30T00:08:19.113Z",
+  "fingerprint": "f6e23de98d2d710810bb15944003079ebeff7cceedc7bd52c2ca4f2fd8887847",
+  "updated_at": "2026-12-01T22:08:45.633Z",
   "roster": {
     "starters": [
       "3163",
@@ -26,7 +26,7 @@
     ],
     "hurt": [
       "11604:Out",
-      "11610:Out",
+      "11610:IR",
       "4881:IR",
       "7002:Out"
     ]
