@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-01T13:07:31.247Z",
+  "compiled_at": "2026-12-01T13:07:33.315Z",
   "season": "2026",
   "week": 13,
   "games_have_started": true,
@@ -29,12 +29,12 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-11-30-waivers.md",
-      "week": 12,
-      "verdict": "Claim Caleb Douglas for $12, dropping the injured Malik Washington, to restore your third receiver. If that loses, Devaughn Vele for $6 is the second choice and DeMario Douglas for $3 the third. Revised Tuesday after checking the trending receivers.",
-      "next_check": "Waivers, Tue 7am",
-      "stale": true,
-      "written_at": "2026-12-01T13:07:27.583Z"
+      "report": "2026-12-01-waivers.md",
+      "week": 13,
+      "verdict": "Keep Tuesday night's Caleb Douglas claim ($12, dropping the injured Malik Washington) — nothing has changed. Add a second claim: Shedeur Sanders for $3, dropping Juwan Johnson, purely to keep him away from JackRAndrew, your Week 13 opponent, whose Deshaun Watson is out.",
+      "next_check": "Lineup, Thu 7am",
+      "stale": false,
+      "written_at": "2026-12-01T12:17:15.000Z"
     },
     "lineup": {
       "report": "2026-11-30-lineup.md",
@@ -63,11 +63,11 @@
   },
   "actions": [
     {
-      "id": "w12-wr",
+      "id": "w13-wr",
       "source": "waivers",
-      "report": "2026-11-30-waivers.md",
+      "report": "2026-12-01-waivers.md",
       "kind": "add",
-      "week": 12,
+      "week": 13,
       "player": "13296",
       "name": "Caleb Douglas",
       "pos": "WR",
@@ -76,7 +76,7 @@
       "drop_name": "Malik Washington",
       "mode": "waiver",
       "faab": 12,
-      "value_note": "Malik Washington (Out, knee) was the only WR behind McMillan and Diggs; if either misses a game, a WR slot is empty. Douglas is the best WR on the wire (78% of snaps, 8.7 targets a game).",
+      "value_note": "Washington tore his ACL, done for the season — only WR depth behind McMillan/Diggs gone. Douglas is the best receiver on the wire (78% snaps, 8.7 targets/g).",
       "purpose": "cover",
       "displaces": null,
       "displaces_name": null,
@@ -89,7 +89,7 @@
         "11610"
       ],
       "urgency": "by_tuesday",
-      "why": "Replaces injured Washington as the third WR. Worth +9.5 in any week McMillan or Diggs sits; projects 6–10 a week. Best receiver available.",
+      "why": "Replaces Washington, who is done for the year, as the third receiver. Best WR on the wire; worth 6-10 a week if McMillan or Diggs sits.",
       "case": {
         "starts": "Bench — WR4 behind Tetairoa McMillan, Stefon Diggs",
         "tradeoff": {
@@ -149,107 +149,16 @@
             }
           ]
         },
-        "override": "Malik Washington (Out, knee) was the only WR behind McMillan and Diggs; if either misses a game, a WR slot is empty. Douglas is the best WR on the wire (78% of snaps, 8.7 targets a game)."
+        "override": "Washington tore his ACL, done for the season — only WR depth behind McMillan/Diggs gone. Douglas is the best receiver on the wire (78% snaps, 8.7 targets/g)."
       }
     },
     {
-      "id": "w12-wr-vele",
+      "id": "w13-wr-fb",
       "source": "waivers",
-      "report": "2026-11-30-waivers.md",
+      "report": "2026-12-01-waivers.md",
       "kind": "add",
-      "week": 12,
-      "if_not": "w12-wr",
-      "player": "11834",
-      "name": "Devaughn Vele",
-      "pos": "WR",
-      "team": "NO",
-      "drop": "11610",
-      "drop_name": "Malik Washington",
-      "mode": "waiver",
-      "faab": 6,
-      "value_note": "Second choice if the Caleb Douglas claim loses: steady snaps and red-zone looks, and a Week 13 matchup at Green Bay that grades above Douglas's.",
-      "purpose": "cover",
-      "displaces": null,
-      "displaces_name": null,
-      "evidence": {
-        "note": "Vele has played 87%+ of Saints snaps and drawn 15 targets over the last two weeks.",
-        "url": "https://sports.yahoo.com/fantasy/articles/week-12-waiver-wire-debate-023057247.html",
-        "as_of": "2026-12-01"
-      },
-      "consumes": [
-        "11610"
-      ],
-      "urgency": "by_tuesday",
-      "why": "Second choice if the Douglas claim loses. 89% of snaps, 5.7 targets a game, the most red-zone looks of the group; Week 13 at Green Bay.",
-      "case": {
-        "starts": "Bench — WR4 behind Tetairoa McMillan, Stefon Diggs",
-        "tradeoff": {
-          "net": "neutral",
-          "fixes": [],
-          "opens": []
-        },
-        "need": "WR: you have 3 — not thin · fixes nothing on the calendar",
-        "cost": "$6 of $38 · league average $29 left · #38 most-added in Sleeper this week · drops Malik Washington (WR, bench, 7.4/g in 11 games)",
-        "later": "opens no holes",
-        "points": "+4.4 this week · +4.4 rest of season · 0 playoffs",
-        "value": {
-          "this_week": 4.4,
-          "next_3": 4.4,
-          "rest_of_season": 4.4,
-          "playoffs": 0,
-          "playoff_weeks": [
-            {
-              "week": 15,
-              "delta": 0
-            },
-            {
-              "week": 16,
-              "delta": 0
-            },
-            {
-              "week": 17,
-              "delta": 0
-            }
-          ],
-          "weeks": [
-            {
-              "week": 13,
-              "delta": 4.4
-            },
-            {
-              "week": 14,
-              "delta": 0
-            },
-            {
-              "week": 15,
-              "delta": 0
-            },
-            {
-              "week": 16,
-              "delta": 0
-            },
-            {
-              "week": 17,
-              "delta": 0
-            }
-          ],
-          "by_week": [
-            {
-              "week": 13,
-              "delta": 4.4
-            }
-          ]
-        },
-        "override": "Second choice if the Caleb Douglas claim loses: steady snaps and red-zone looks, and a Week 13 matchup at Green Bay that grades above Douglas's."
-      }
-    },
-    {
-      "id": "w12-wr-fb",
-      "source": "waivers",
-      "report": "2026-11-30-waivers.md",
-      "kind": "add",
-      "week": 12,
-      "if_not": "w12-wr-vele",
+      "week": 13,
+      "if_not": "w13-wr",
       "player": "9501",
       "name": "DeMario Douglas",
       "pos": "WR",
@@ -258,7 +167,7 @@
       "drop_name": "Malik Washington",
       "mode": "waiver",
       "faab": 3,
-      "value_note": "Fallback if the Caleb Douglas claim loses: DeMario Douglas, same cover role at a depth price.",
+      "value_note": "Fallback if the Douglas claim loses: same cover role, priced as depth.",
       "purpose": "cover",
       "displaces": null,
       "displaces_name": null,
@@ -271,7 +180,7 @@
         "11610"
       ],
       "urgency": "by_tuesday",
-      "why": "Third choice if both Douglas claims lose. Averaged 7.7 this season; Maye is out, so Tommy DeVito is New England's QB.",
+      "why": "Fallback if the Douglas claim loses. Averaged 8.2 this season, 9.6 over his last three.",
       "case": {
         "starts": "Bench — WR4 behind Tetairoa McMillan, Stefon Diggs",
         "tradeoff": {
@@ -331,7 +240,92 @@
             }
           ]
         },
-        "override": "Fallback if the Caleb Douglas claim loses: DeMario Douglas, same cover role at a depth price."
+        "override": "Fallback if the Douglas claim loses: same cover role, priced as depth."
+      }
+    },
+    {
+      "id": "w13-qb-block",
+      "source": "waivers",
+      "report": "2026-12-01-waivers.md",
+      "kind": "add",
+      "week": 13,
+      "player": "12524",
+      "name": "Shedeur Sanders",
+      "pos": "QB",
+      "team": "CLE",
+      "drop": "7002",
+      "drop_name": "Juwan Johnson",
+      "mode": "waiver",
+      "faab": 3,
+      "value_note": "Adds nothing to my own lineup; the point is denying JackRAndrew (Watson out, Sanders now CLE QB1) — worth +14.5 to him this week. He has $0 FAAB, so any real bid blocks it.",
+      "purpose": "block",
+      "displaces": null,
+      "displaces_name": null,
+      "evidence": {
+        "note": "Deshaun Watson is out and Shedeur Sanders is Cleveland's healthy, QB1 on the depth chart this week — the same Watson/Sanders competition that has swapped back and forth over the season.",
+        "url": "https://bleacherreport.com/articles/25529957-shedeur-sanders-named-browns-qb1-vs-saints-amid-deshaun-watsons-concussion-recovery",
+        "as_of": "2026-12-01"
+      },
+      "consumes": [
+        "7002"
+      ],
+      "urgency": "by_tuesday",
+      "why": "Pure block. Watson is out, Sanders is CLE's starter now, and he's worth +14.5 this week to JackRAndrew — my Week 13 opponent — who has no FAAB left to claim him himself.",
+      "case": {
+        "starts": "Bench — QB4 behind Jared Goff, Kirk Cousins",
+        "tradeoff": {
+          "net": "neutral",
+          "fixes": [],
+          "opens": []
+        },
+        "need": "QB: you have 3 — not thin · fixes nothing on the calendar",
+        "cost": "$3 of $38 · league average $29 left · #5 most-added in Sleeper this week · drops Juwan Johnson (TE, bench, 6.9/g in 10 games)",
+        "later": "opens no holes",
+        "points": "0 this week · 0 rest of season · 0 playoffs",
+        "value": {
+          "this_week": 0,
+          "next_3": 0,
+          "rest_of_season": 0,
+          "playoffs": 0,
+          "playoff_weeks": [
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": 0
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "weeks": [
+            {
+              "week": 13,
+              "delta": 0
+            },
+            {
+              "week": 14,
+              "delta": 0
+            },
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": 0
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "by_week": []
+        },
+        "override": "Adds nothing to my own lineup; the point is denying JackRAndrew (Watson out, Sanders now CLE QB1) — worth +14.5 to him this week. He has $0 FAAB, so any real bid blocks it."
       }
     }
   ]
