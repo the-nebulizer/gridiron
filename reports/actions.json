@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-01T14:28:14.302Z",
+  "compiled_at": "2026-12-01T14:29:12.347Z",
   "season": "2026",
   "week": 13,
   "games_have_started": true,
@@ -31,10 +31,10 @@
     "waivers": {
       "report": "2026-12-01-waivers.md",
       "week": 13,
-      "verdict": "Keep Tuesday night's Caleb Douglas claim ($12, dropping the injured Malik Washington) — nothing has changed. Add a second claim: Shedeur Sanders for $3, dropping Juwan Johnson, purely to keep him away from JackRAndrew, your Week 13 opponent, whose Deshaun Watson is out.",
+      "verdict": "Three things on the wire: Caleb Douglas for $12 (drop the injured Malik Washington), with Devaughn Vele $6 and DeMario Douglas $3 as backups; Tyler Allgeier for $11 (drop Houston) to fill your empty FLEX; and Shedeur Sanders for $3 (drop Juwan Johnson) to keep him from JackRAndrew, your Week 13 opponent.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-01T12:17:15.000Z"
+      "written_at": "2026-12-01T14:29:11.267Z"
     },
     "lineup": {
       "report": "2026-11-30-lineup.md",
@@ -153,12 +153,103 @@
       }
     },
     {
-      "id": "w13-wr-fb",
+      "id": "w13-wr-vele",
       "source": "waivers",
       "report": "2026-12-01-waivers.md",
       "kind": "add",
       "week": 13,
       "if_not": "w13-wr",
+      "player": "11834",
+      "name": "Devaughn Vele",
+      "pos": "WR",
+      "team": "NO",
+      "drop": "11610",
+      "drop_name": "Malik Washington",
+      "mode": "waiver",
+      "faab": 6,
+      "value_note": "Second choice if the Caleb Douglas claim loses: steady snaps, red-zone looks, and a Week 13 matchup at Green Bay that grades above Douglas's.",
+      "purpose": "cover",
+      "displaces": null,
+      "displaces_name": null,
+      "evidence": {
+        "note": "Vele has played 87%+ of Saints snaps and drawn 15 targets over the last two weeks.",
+        "url": "https://sports.yahoo.com/fantasy/articles/week-12-waiver-wire-debate-023057247.html",
+        "as_of": "2026-12-01"
+      },
+      "consumes": [
+        "11610"
+      ],
+      "urgency": "by_tuesday",
+      "why": "Second choice if the Douglas claim loses. 89% of snaps, 5.7 targets a game, the most red-zone looks of the group; Week 13 at Green Bay.",
+      "case": {
+        "starts": "Bench — WR4 behind Tetairoa McMillan, Stefon Diggs",
+        "tradeoff": {
+          "net": "neutral",
+          "fixes": [],
+          "opens": []
+        },
+        "need": "WR: you have 3 — not thin · fixes nothing on the calendar",
+        "cost": "$6 of $38 · league average $29 left · #36 most-added in Sleeper this week · drops Malik Washington (WR, bench, 7.4/g in 11 games)",
+        "later": "opens no holes",
+        "points": "+4.3 this week · +4.3 rest of season · 0 playoffs",
+        "value": {
+          "this_week": 4.3,
+          "next_3": 4.3,
+          "rest_of_season": 4.3,
+          "playoffs": 0,
+          "playoff_weeks": [
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": 0
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "weeks": [
+            {
+              "week": 13,
+              "delta": 4.3
+            },
+            {
+              "week": 14,
+              "delta": 0
+            },
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": 0
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "by_week": [
+            {
+              "week": 13,
+              "delta": 4.3
+            }
+          ]
+        },
+        "override": "Second choice if the Caleb Douglas claim loses: steady snaps, red-zone looks, and a Week 13 matchup at Green Bay that grades above Douglas's."
+      }
+    },
+    {
+      "id": "w13-wr-fb",
+      "source": "waivers",
+      "report": "2026-12-01-waivers.md",
+      "kind": "add",
+      "week": 13,
+      "if_not": "w13-wr-vele",
       "player": "9501",
       "name": "DeMario Douglas",
       "pos": "WR",
@@ -180,7 +271,7 @@
         "11610"
       ],
       "urgency": "by_tuesday",
-      "why": "Fallback if the Douglas claim loses. Averaged 8.2 this season, 9.6 over his last three.",
+      "why": "Third choice if both claims above lose. Averaged 7.7 this season; Tommy DeVito is New England's QB.",
       "case": {
         "starts": "Bench — WR4 behind Tetairoa McMillan, Stefon Diggs",
         "tradeoff": {
@@ -241,6 +332,100 @@
           ]
         },
         "override": "Fallback if the Douglas claim loses: same cover role, priced as depth."
+      }
+    },
+    {
+      "id": "w13-rb",
+      "source": "waivers",
+      "report": "2026-12-01-waivers.md",
+      "kind": "add",
+      "week": 13,
+      "player": "8132",
+      "name": "Tyler Allgeier",
+      "pos": "RB",
+      "team": "ARI",
+      "drop": "HOU",
+      "drop_name": "Houston Texans",
+      "mode": "waiver",
+      "faab": 11,
+      "value_note": "Washington's drop is used by the Douglas claim and Johnson's by the Sanders block, so Houston (second defense, free to replace weekly) is the cheapest drop left.",
+      "displaces": "12527",
+      "displaces_name": "Ashton Jeanty",
+      "evidence": {
+        "note": "Allgeier had 21 carries for 83 yards and a touchdown catch in Week 12 on 48 of 76 snaps, with Bam Knight hurt and Jeremiyah Love on IR.",
+        "url": "https://www.cbssports.com/fantasy/football/news/cardinals-tyler-allgeier-season-high-volume-in-week-12/",
+        "as_of": "2026-12-01"
+      },
+      "consumes": [
+        "HOU"
+      ],
+      "urgency": "by_tuesday",
+      "why": "Fills the empty FLEX in Week 13 while Jeanty is on bye (10.6 projected) and is RB insurance for the playoffs. Drops the second defense, Houston.",
+      "case": {
+        "starts": "Starts over Ashton Jeanty at RB",
+        "tradeoff": {
+          "net": "neutral",
+          "fixes": [],
+          "opens": []
+        },
+        "need": "RB: you have 3 — not thin · fixes nothing on the calendar",
+        "cost": "$11 of $38 · league average $29 left · #23 most-added in Sleeper this week · drops Houston Texans (DEF, bench, 7.3/g in 11 games)",
+        "later": "opens no holes",
+        "points": "+10.6 this week · +9.2 rest of season · -1.4 playoffs",
+        "value": {
+          "this_week": 10.6,
+          "next_3": 10.6,
+          "rest_of_season": 9.2,
+          "playoffs": -1.4,
+          "playoff_weeks": [
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": -1.4
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "weeks": [
+            {
+              "week": 13,
+              "delta": 10.6
+            },
+            {
+              "week": 14,
+              "delta": 0
+            },
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": -1.4
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "by_week": [
+            {
+              "week": 13,
+              "delta": 10.6
+            },
+            {
+              "week": 16,
+              "delta": -1.4
+            }
+          ]
+        },
+        "better_drop": "dropping Malik Washington instead: +10.6 this week · +10.6 rest of season · 0 playoffs",
+        "override": "Washington's drop is used by the Douglas claim and Johnson's by the Sanders block, so Houston (second defense, free to replace weekly) is the cheapest drop left."
       }
     },
     {
