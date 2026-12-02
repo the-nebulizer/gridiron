@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-02T12:06:14.306Z",
+  "compiled_at": "2026-12-02T12:14:06.538Z",
   "season": "2026",
   "week": 13,
   "games_have_started": true,
@@ -11,7 +11,7 @@
       "12526",
       "2449",
       "4993",
-      "7002",
+      "8132",
       "1166",
       "11792",
       "DEN"
@@ -20,7 +20,7 @@
       "11604",
       "12527",
       "13296",
-      "8132",
+      "7002",
       "9229"
     ],
     "reserve": [
@@ -31,61 +31,35 @@
     "waivers": {
       "report": "2026-12-02-waivers.md",
       "week": 13,
-      "verdict": "Hold. Caleb Douglas ($12) and Tyler Allgeier ($11) both won, and Sanders went to annaf23 for $20, so JackRAndrew didn't get him. Nothing else is needed this week; $15 of FAAB stays in reserve.",
+      "verdict": "Hold. Wednesday's waiver run is in, and nothing new clears the bar: $15 of FAAB stays in reserve.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-02T12:06:01.438Z"
+      "written_at": "2026-12-02T12:13:32.737Z"
     },
     "lineup": {
       "report": "2026-12-02-lineup.md",
       "week": 13,
-      "verdict": "One move: Tyler Allgeier into FLEX for Juwan Johnson, who is Questionable. Everything else is set: Goff, Irving, Warren, McMillan, Diggs, Gesicki, Cousins, Reichard and Denver.",
-      "next_check": "Lineup, Thu 7am",
+      "verdict": "Hold. The Allgeier-for-Johnson swap at FLEX is already made in Sleeper — the lineup is set.",
+      "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-02T12:04:50.988Z"
+      "written_at": "2026-12-02T12:13:45.157Z"
     },
     "trades": {
-      "report": "2026-12-01-trades.md",
+      "report": "2026-12-02-trades.md",
       "week": 13,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-01T22:13:38.000Z"
+      "written_at": "2026-12-02T12:13:53.241Z"
     },
     "inactives": {
-      "report": "2026-12-01-inactives.md",
+      "report": "2026-12-02-inactives.md",
       "week": 13,
-      "verdict": "No games today or tomorrow — this week's slate doesn't start until Sunday, so there's nothing to check yet.",
+      "verdict": "No games today — this week's slate opens Thursday night, and none of your players are in it, so there's nothing to check yet.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-01T22:13:38.000Z"
+      "written_at": "2026-12-02T12:13:59.201Z"
     }
   },
-  "actions": [
-    {
-      "id": "lineup:start:8132",
-      "source": "lineup",
-      "report": "2026-12-02-lineup.md",
-      "kind": "start",
-      "week": 13,
-      "player": "8132",
-      "name": "Tyler Allgeier",
-      "pos": "RB",
-      "team": "ARI",
-      "slot": "FLEX",
-      "for": "7002",
-      "for_name": "Juwan Johnson",
-      "consumes": [
-        "7002",
-        "8132"
-      ],
-      "urgency": "before_kickoff",
-      "deadline_label": "before Sun 1pm ET",
-      "why": "Jeanty is on bye, so FLEX needs a body. Allgeier (10.1 projected at Philadelphia; 21 carries last week) is ahead of Johnson (6.0, Questionable) and Douglas (6.5).",
-      "case": {
-        "starts": "Tyler Allgeier in at FLEX, Juwan Johnson to the bench",
-        "need": "Juwan Johnson: Questionable, NO bye W8"
-      }
-    }
-  ]
+  "actions": []
 }
