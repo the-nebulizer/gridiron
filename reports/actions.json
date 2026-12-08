@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-08T23:25:41.513Z",
+  "compiled_at": "2026-12-08T23:25:57.201Z",
   "season": "2026",
   "week": 14,
   "games_have_started": true,
@@ -34,31 +34,31 @@
       "verdict": "Claim Chicago's defense and drop Juwan Johnson to make room. Keep Allgeier. Hold at kicker.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-08T23:25:30.013Z"
+      "written_at": "2026-12-08T23:25:56.000Z"
     },
     "lineup": {
       "report": "2026-12-08-lineup.md",
       "week": 14,
-      "verdict": "Start Ashton Jeanty at FLEX in place of Tyler Allgeier, who is on bye. Everything else in Sleeper is already right.",
-      "next_check": "Lineup, Thu 7am",
+      "verdict": "Start Mike Gesicki at tight end — Brock Bowers is still tagged Out and is currently sitting in your starting lineup instead. Everything else in Sleeper is already set right.",
+      "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-08T21:25:44.000Z"
+      "written_at": "2026-12-08T23:15:13.000Z"
     },
     "trades": {
-      "report": "2026-12-07-trades.md",
-      "week": 13,
+      "report": "2026-12-08-trades.md",
+      "week": 14,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
-      "stale": true,
-      "written_at": "2026-12-07T12:02:25.000Z"
+      "stale": false,
+      "written_at": "2026-12-08T23:15:13.000Z"
     },
     "inactives": {
-      "report": "2026-12-06-inactives.md",
-      "week": 13,
-      "verdict": "Hold — every starter is trending active; nobody is Out or Doubtful.",
+      "report": "2026-12-08-inactives.md",
+      "week": 14,
+      "verdict": "No games are imminent or underway — there's nothing to check yet.",
       "next_check": "Trades, Mon 7am",
-      "stale": true,
-      "written_at": "2026-12-06T15:13:19.000Z"
+      "stale": false,
+      "written_at": "2026-12-08T23:15:13.000Z"
     }
   },
   "actions": [
@@ -152,28 +152,23 @@
       }
     },
     {
-      "id": "lineup:start:12527",
+      "id": "lineup:start:4993",
       "source": "lineup",
       "report": "2026-12-08-lineup.md",
       "kind": "start",
       "week": 14,
-      "player": "12527",
-      "name": "Ashton Jeanty",
-      "pos": "RB",
-      "team": "LV",
-      "slot": "FLEX",
-      "for": "8132",
-      "for_name": "Tyler Allgeier",
-      "consumes": [
-        "8132",
-        "12527"
-      ],
+      "state": "done",
+      "player": "4993",
+      "name": "Mike Gesicki",
+      "pos": "TE",
+      "team": "CIN",
+      "slot": "TE",
+      "for": "11604",
+      "for_name": "Brock Bowers",
+      "consumes": [],
       "urgency": "before_kickoff",
-      "why": "Allgeier is on bye and scores zero. Jeanty is at 73% of snaps with 11.7 carries and 5 targets a game, and faces a Chargers defense that gives up 22 a game to backs.",
-      "case": {
-        "starts": "Ashton Jeanty in at FLEX, Tyler Allgeier to the bench",
-        "need": "Tyler Allgeier: healthy, ARI bye W14"
-      }
+      "deadline_label": "before Sunday's early games",
+      "why": "Bowers is tagged Out and projects to zero; Gesicki is healthy, projects 6.4 (adjusted 8.1) against a Chiefs defense that's 6th-most generous to tight ends."
     }
   ]
 }
