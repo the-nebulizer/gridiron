@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-08T12:13:15.060Z",
+  "compiled_at": "2026-12-08T21:25:36.880Z",
   "season": "2026",
   "week": 14,
   "games_have_started": true,
@@ -31,18 +31,18 @@
     "waivers": {
       "report": "2026-12-08-waivers.md",
       "week": 14,
-      "verdict": "Claim Chicago Bears' defense at $0 for the better matchup; drop Tyler Allgeier (bye, lowest value) to make room. Hold at kicker, and hold off bidding on the Jaylen Wright handcuff.",
+      "verdict": "Claim Chicago's defense and drop Juwan Johnson to make room. Keep Allgeier. Hold at kicker.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-08T12:13:10.413Z"
+      "written_at": "2026-12-08T21:25:31.831Z"
     },
     "lineup": {
-      "report": "2026-12-03-lineup.md",
-      "week": 13,
-      "verdict": "Hold. The lineup already set in Sleeper is the best one — no change before Sunday.",
-      "next_check": "Inactives, Sun 10am",
-      "stale": true,
-      "written_at": "2026-12-03T12:07:18.000Z"
+      "report": "2026-12-08-lineup.md",
+      "week": 14,
+      "verdict": "Start Ashton Jeanty at FLEX in place of Tyler Allgeier, who is on bye. Everything else in Sleeper is already right.",
+      "next_check": "Lineup, Thu 7am",
+      "stale": false,
+      "written_at": "2026-12-08T21:25:18.552Z"
     },
     "trades": {
       "report": "2026-12-07-trades.md",
@@ -72,19 +72,23 @@
       "name": "Chicago Bears",
       "pos": "DEF",
       "team": "CHI",
-      "drop": "8132",
-      "drop_name": "Tyler Allgeier",
+      "drop": "7002",
+      "drop_name": "Juwan Johnson",
       "mode": "waiver",
       "faab": 0,
       "displaces": "DEN",
       "displaces_name": "Denver Broncos",
-      "evidence": null,
+      "evidence": {
+        "note": "Chicago is a 16.5 to 17.5 point favorite at Miami with a total around 43; Miami averages just under 15 points a game, the fewest in the NFL.",
+        "url": "https://www.si.com/betting/bears-vs-dolphins-prediction-odds-spread-injuries-trends-for-nfl-week-14-2026",
+        "as_of": "2026-12-08"
+      },
       "consumes": [
-        "8132"
+        "7002"
       ],
       "urgency": "now",
       "deadline_label": "before Wednesday's waiver run",
-      "why": "Chicago at Miami projects +4.5 over Denver at NYJ this week and stays positive for the rest of the season; his game is Sunday, after Wednesday's run, so there's nothing to pay for.",
+      "why": "Bears at Miami projects +4.5 over Denver at the Jets this week; Miami scores the fewest points in the league. Johnson is your third tight end and sits behind Gesicki and Bowers.",
       "case": {
         "starts": "Starts over Denver Broncos at DEF",
         "tradeoff": {
@@ -93,7 +97,7 @@
           "opens": []
         },
         "need": "DEF: you have 1 — your thinnest spot · fixes nothing on the calendar",
-        "cost": "$0 of $15 · league average $24 left · #36 most-added in Sleeper this week · drops Tyler Allgeier (RB, starter, 9.3/g in 13 games)",
+        "cost": "$0 of $15 · league average $24 left · #14 most-added in Sleeper this week · drops Juwan Johnson (TE, bench, 6.3/g in 11 games)",
         "later": "opens no holes",
         "points": "+4.5 this week · +4.6 rest of season · +0.1 playoffs",
         "value": {
@@ -144,6 +148,30 @@
             }
           ]
         }
+      }
+    },
+    {
+      "id": "lineup:start:12527",
+      "source": "lineup",
+      "report": "2026-12-08-lineup.md",
+      "kind": "start",
+      "week": 14,
+      "player": "12527",
+      "name": "Ashton Jeanty",
+      "pos": "RB",
+      "team": "LV",
+      "slot": "FLEX",
+      "for": "8132",
+      "for_name": "Tyler Allgeier",
+      "consumes": [
+        "8132",
+        "12527"
+      ],
+      "urgency": "before_kickoff",
+      "why": "Allgeier is on bye and scores zero. Jeanty is at 73% of snaps with 11.7 carries and 5 targets a game, and faces a Chargers defense that gives up 22 a game to backs.",
+      "case": {
+        "starts": "Ashton Jeanty in at FLEX, Tyler Allgeier to the bench",
+        "need": "Tyler Allgeier: healthy, ARI bye W14"
       }
     }
   ]
