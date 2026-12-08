@@ -757,15 +757,26 @@ export function pointsFindings(out, snapshot, index) {
       }
     }
     // A bid for a kicker or defense whose game comes after the next waiver
-    // run, in a league that reopens the pool after every run, buys nothing
-    // the free pickup wouldn't — except an earlier decision with less news.
+    // run, in a league that reopens the pool after every run, buys nothing the
+    // free pickup wouldn't — unless someone else is after him. Ben, 2026-12-08:
+    // price a defense at whatever makes sense. So the bid stands when a rival
+    // who matters to his season would gain from the player (this week's
+    // opponent wanting the same defense is the usual case), or when
+    // value_note says why; with neither, it is still refused, because a bid
+    // nobody is contesting is just FAAB thrown away.
     const fa = snapshot.free_agency;
     const team = index.byId.get(out.player)?.team
       ?? Object.values(snapshot.available ?? {}).flat().find((x) => x.id === out.player)?.team;
     const game = team ? snapshot.games?.[team] : null;
     if (out.mode === 'waiver' && Number.isInteger(out.faab) && out.faab > 0 && ['K', 'DEF'].includes(out.pos) &&
         fa?.reopens_after_waiver_run && fa.next_waiver_run && game?.kickoff && game.kickoff > fa.next_waiver_run) {
-      fails.push(`${out.name} plays ${game.kickoff}, after the ${fa.next_waiver_run} waiver run, and this league reopens free agency right after every run — add him then for $0 with the week's injury news, instead of bidding $${out.faab} now`);
+      const poolRow = candidatePool(snapshot).find((p) => p.id === out.player);
+      const rivals = poolRow ? denialRow(snapshot, poolRow).threats ?? [] : [];
+      if (rivals.length > 0) {
+        notes.push(`a $${out.faab} bid, because ${rivals.map((r) => r.owner ?? r.team ?? r).join(', ')} would also take him and $0 could lose the claim`);
+      } else if (!out.value_note) {
+        fails.push(`${out.name} plays ${game.kickoff}, after the ${fa.next_waiver_run} waiver run, and this league reopens free agency right after every run — add him then for $0 with the week's injury news, instead of bidding $${out.faab} now. No rival who matters is after him; if one is, or there is a reason to bid anyway, say so in value_note`);
+      }
     }
   }
   return { value, line: pointsLine(value), better, fails, notes };

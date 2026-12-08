@@ -2840,8 +2840,13 @@ console.log('\npoints — every add, drop and trade is scored against the best l
   check('the best drop passes, with a points line for the card', f2.fails.length === 0 && /this week .* rest of season .* playoffs/.test(f2.line), f2.fails.join('\n'));
   const f3 = pointsFindings(add({ drop: 'qa', drop_name: 'qa', value_note: 'keeper value' }), snap, index);
   check('value_note lets the report overrule the numbers, on the record', f3.fails.length === 0 && /dropping/.test(f3.better ?? ''));
-  const f4 = pointsFindings(add({ drop: best2.drop, drop_name: best2.drop_name, faab: 3 }), snap, index);
-  check('a kicker bid the night before free agency reopens is refused', f4.fails.some((m) => /reopens free agency/.test(m)), f4.fails.join('\n'));
+  const alone = { ...snap, teams: snap.teams.filter((tm) => tm.roster_id === snap.my_roster_id) };
+  const f4 = pointsFindings(add({ drop: best2.drop, drop_name: best2.drop_name, faab: 3 }), alone, index);
+  check('a kicker bid the night before free agency reopens is refused when no rival is after him', f4.fails.some((m) => /reopens free agency/.test(m)), f4.fails.join('\n'));
+  const f4b = pointsFindings(add({ drop: best2.drop, drop_name: best2.drop_name, faab: 3, value_note: 'a rival is bidding on him' }), alone, index);
+  check('a kicker bid nobody contests passes when value_note says why (Ben, 2026-12-08)', !f4b.fails.some((m) => /reopens free agency/.test(m)), f4b.fails.join('\n'));
+  const f4c = pointsFindings(add({ drop: best2.drop, drop_name: best2.drop_name, faab: 3 }), snap, index);
+  check('a kicker bid with a rival who matters after him is priced, not refused', !f4c.fails.some((m) => /reopens free agency/.test(m)), f4c.fails.join('\n') + f4c.notes.join('\n'));
 
   const bad = pointsFindings({ kind: 'trade', give: ['qb'], get: ['xr'] }, snap, index);
   check('a trade that projects worse is refused under the certainty rule', bad.fails.some((m) => /certain improve his team/.test(m)), bad.line);
