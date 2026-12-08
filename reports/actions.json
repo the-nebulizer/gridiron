@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-07T12:02:22.292Z",
+  "compiled_at": "2026-12-08T12:13:15.060Z",
   "season": "2026",
-  "week": 13,
+  "week": 14,
   "games_have_started": true,
   "roster": {
     "starters": [
@@ -29,19 +29,19 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-12-02-waivers.md",
-      "week": 13,
-      "verdict": "Hold. Wednesday's waiver run is in, and nothing new clears the bar: $15 of FAAB stays in reserve.",
+      "report": "2026-12-08-waivers.md",
+      "week": 14,
+      "verdict": "Claim Chicago Bears' defense at $0 for the better matchup; drop Tyler Allgeier (bye, lowest value) to make room. Hold at kicker, and hold off bidding on the Jaylen Wright handcuff.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-02T12:14:19.000Z"
+      "written_at": "2026-12-08T12:13:10.413Z"
     },
     "lineup": {
       "report": "2026-12-03-lineup.md",
       "week": 13,
       "verdict": "Hold. The lineup already set in Sleeper is the best one — no change before Sunday.",
       "next_check": "Inactives, Sun 10am",
-      "stale": false,
+      "stale": true,
       "written_at": "2026-12-03T12:07:18.000Z"
     },
     "trades": {
@@ -49,17 +49,102 @@
       "week": 13,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
-      "stale": false,
-      "written_at": "2026-12-07T12:02:18.129Z"
+      "stale": true,
+      "written_at": "2026-12-07T12:02:25.000Z"
     },
     "inactives": {
       "report": "2026-12-06-inactives.md",
       "week": 13,
       "verdict": "Hold — every starter is trending active; nobody is Out or Doubtful.",
       "next_check": "Trades, Mon 7am",
-      "stale": false,
+      "stale": true,
       "written_at": "2026-12-06T15:13:19.000Z"
     }
   },
-  "actions": []
+  "actions": [
+    {
+      "id": "waivers:add:CHI",
+      "source": "waivers",
+      "report": "2026-12-08-waivers.md",
+      "kind": "add",
+      "week": 14,
+      "player": "CHI",
+      "name": "Chicago Bears",
+      "pos": "DEF",
+      "team": "CHI",
+      "drop": "8132",
+      "drop_name": "Tyler Allgeier",
+      "mode": "waiver",
+      "faab": 0,
+      "displaces": "DEN",
+      "displaces_name": "Denver Broncos",
+      "evidence": null,
+      "consumes": [
+        "8132"
+      ],
+      "urgency": "now",
+      "deadline_label": "before Wednesday's waiver run",
+      "why": "Chicago at Miami projects +4.5 over Denver at NYJ this week and stays positive for the rest of the season; his game is Sunday, after Wednesday's run, so there's nothing to pay for.",
+      "case": {
+        "starts": "Starts over Denver Broncos at DEF",
+        "tradeoff": {
+          "net": "neutral",
+          "fixes": [],
+          "opens": []
+        },
+        "need": "DEF: you have 1 — your thinnest spot · fixes nothing on the calendar",
+        "cost": "$0 of $15 · league average $24 left · #36 most-added in Sleeper this week · drops Tyler Allgeier (RB, starter, 9.3/g in 13 games)",
+        "later": "opens no holes",
+        "points": "+4.5 this week · +4.6 rest of season · +0.1 playoffs",
+        "value": {
+          "this_week": 4.5,
+          "next_3": 4.6,
+          "rest_of_season": 4.6,
+          "playoffs": 0.1,
+          "playoff_weeks": [
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": 0.1
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "weeks": [
+            {
+              "week": 14,
+              "delta": 4.5
+            },
+            {
+              "week": 15,
+              "delta": 0
+            },
+            {
+              "week": 16,
+              "delta": 0.1
+            },
+            {
+              "week": 17,
+              "delta": 0
+            }
+          ],
+          "by_week": [
+            {
+              "week": 14,
+              "delta": 4.5
+            },
+            {
+              "week": 16,
+              "delta": 0.1
+            }
+          ]
+        }
+      }
+    }
+  ]
 }
