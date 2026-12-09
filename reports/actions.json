@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-09T12:18:34.074Z",
+  "compiled_at": "2026-12-09T12:47:26.478Z",
   "season": "2026",
   "week": 14,
   "games_have_started": true,
@@ -31,10 +31,10 @@
     "waivers": {
       "report": "2026-12-09-waivers.md",
       "week": 14,
-      "verdict": "Add Darren Waller for free right now — he doesn't help your lineup, but he's a real point swing for elembach's playoff push, and he costs nothing to take off the board. Drop Juwan Johnson to make room. Hold at kicker and defense.",
+      "verdict": "Add Las Vegas's defense now for free, dropping Juwan Johnson, and start it over Denver this week. Skip Darren Waller.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-09T12:18:20.829Z"
+      "written_at": "2026-12-09T12:47:26.297Z"
     },
     "lineup": {
       "report": "2026-12-09-lineup.md",
@@ -42,7 +42,7 @@
       "verdict": "Brock Bowers is now Questionable, not Out — leave him started at tight end. Every other slot is already right; nothing to change before Sunday.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-09T12:17:47.725Z"
+      "written_at": "2026-12-09T12:18:41.000Z"
     },
     "trades": {
       "report": "2026-12-09-trades.md",
@@ -50,7 +50,7 @@
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-09T12:18:25.521Z"
+      "written_at": "2026-12-09T12:18:41.000Z"
     },
     "inactives": {
       "report": "2026-12-09-inactives.md",
@@ -58,53 +58,52 @@
       "verdict": "No games are imminent or underway — there's nothing to check yet.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-09T12:18:29.037Z"
+      "written_at": "2026-12-09T12:18:41.000Z"
     }
   },
   "actions": [
     {
-      "id": "waivers:add:2505",
+      "id": "waivers:add:LV",
       "source": "waivers",
       "report": "2026-12-09-waivers.md",
       "kind": "add",
       "week": 14,
-      "player": "2505",
-      "name": "Darren Waller",
-      "pos": "TE",
-      "team": "CAR",
+      "player": "LV",
+      "name": "Las Vegas Raiders",
+      "pos": "DEF",
+      "team": "LV",
       "drop": "7002",
       "drop_name": "Juwan Johnson",
       "mode": "fcfs",
-      "value_note": "Elembach is fighting for the last playoff spot and projects +4.4 rest-of-season and +3.5 in the playoffs with Waller over their own tight end — pure denial, not a fit for my lineup.",
-      "purpose": "block",
-      "displaces": null,
-      "displaces_name": null,
+      "displaces": "DEN",
+      "displaces_name": "Denver Broncos",
       "evidence": {
-        "note": "Waller was healthy and off Carolina's injury report heading into this stretch, which is likely why the wire is moving on him now.",
-        "url": "https://www.rotoballer.com/player-news/darren-waller-off-the-injury-report-for-week-13/2012320"
+        "note": "Las Vegas is a 2.5 to 3.5 point home favorite against the Chargers, 31st in scoring; one preview ranks the Raiders defense bottom four, so this is a matchup play.",
+        "url": "https://www.si.com/betting/chargers-vs-raiders-prediction-odds-spread-injuries-trends-for-nfl-week-14-2026",
+        "as_of": "2026-12-09"
       },
       "consumes": [
         "7002"
       ],
       "urgency": "now",
-      "deadline_label": "first-come-first-served through next Wednesday's run",
-      "why": "Adds nothing to my own lineup, but elembach gains real points from him and is on the playoff bubble; the drop (Johnson) is dead roster weight either way.",
+      "deadline_label": "first-come-first-served until Dec 16",
+      "why": "The Chargers' offense gives defenses more points than any other (11.3 a game); Las Vegas is a favorite at home. Denver stays on the roster for Weeks 15 to 17.",
       "case": {
-        "starts": "Bench — TE4 behind Brock Bowers",
+        "starts": "Starts over Denver Broncos at DEF",
         "tradeoff": {
           "net": "neutral",
           "fixes": [],
           "opens": []
         },
-        "need": "TE: you have 3 — not thin · fixes nothing on the calendar",
+        "need": "DEF: you have 1 — your thinnest spot · fixes nothing on the calendar",
         "cost": "$0, first come first served · drops Juwan Johnson (TE, bench, 6.3/g in 11 games)",
         "later": "opens no holes",
-        "points": "0 this week · 0 rest of season · 0 playoffs",
+        "points": "0 this week · +0.3 rest of season · +0.3 playoffs",
         "value": {
           "this_week": 0,
-          "next_3": 0,
-          "rest_of_season": 0,
-          "playoffs": 0,
+          "next_3": 0.3,
+          "rest_of_season": 0.3,
+          "playoffs": 0.3,
           "playoff_weeks": [
             {
               "week": 15,
@@ -112,7 +111,7 @@
             },
             {
               "week": 16,
-              "delta": 0
+              "delta": 0.3
             },
             {
               "week": 17,
@@ -130,16 +129,20 @@
             },
             {
               "week": 16,
-              "delta": 0
+              "delta": 0.3
             },
             {
               "week": 17,
               "delta": 0
             }
           ],
-          "by_week": []
-        },
-        "override": "Elembach is fighting for the last playoff spot and projects +4.4 rest-of-season and +3.5 in the playoffs with Waller over their own tight end — pure denial, not a fit for my lineup."
+          "by_week": [
+            {
+              "week": 16,
+              "delta": 0.3
+            }
+          ]
+        }
       }
     }
   ]
