@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-09T12:47:26.478Z",
+  "compiled_at": "2026-12-10T02:16:29.819Z",
   "season": "2026",
   "week": 14,
   "games_have_started": true,
@@ -14,14 +14,14 @@
       "12527",
       "1166",
       "11792",
-      "DEN"
+      "LV"
     ],
     "bench": [
       "13296",
       "4993",
-      "7002",
       "8132",
-      "9229"
+      "9229",
+      "DEN"
     ],
     "reserve": [
       "4881"
@@ -29,121 +29,37 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-12-09-waivers.md",
+      "report": "2026-12-10-waivers.md",
       "week": 14,
-      "verdict": "Add Las Vegas's defense now for free, dropping Juwan Johnson, and start it over Denver this week. Skip Darren Waller.",
+      "verdict": "Tuesday's Raiders-defense swap is in and done. Nothing else clears the bar today.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-09T12:47:26.297Z"
+      "written_at": "2026-12-10T02:16:17.122Z"
     },
     "lineup": {
-      "report": "2026-12-09-lineup.md",
+      "report": "2026-12-10-lineup.md",
       "week": 14,
-      "verdict": "Brock Bowers is now Questionable, not Out — leave him started at tight end. Every other slot is already right; nothing to change before Sunday.",
+      "verdict": "The Raiders-defense swap from Tuesday's waiver report is live and correct in your starting lineup. Everything else holds into tonight's kickoff.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-09T12:18:41.000Z"
+      "written_at": "2026-12-10T02:16:19.242Z"
     },
     "trades": {
-      "report": "2026-12-09-trades.md",
+      "report": "2026-12-10-trades.md",
       "week": 14,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-09T12:18:41.000Z"
+      "written_at": "2026-12-10T02:16:21.242Z"
     },
     "inactives": {
-      "report": "2026-12-09-inactives.md",
+      "report": "2026-12-10-inactives.md",
       "week": 14,
-      "verdict": "No games are imminent or underway — there's nothing to check yet.",
+      "verdict": "Kirk Cousins and Will Reichard carry no injury tag ahead of tonight's Vikings-Patriots game — nothing to flip before kickoff.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-09T12:18:41.000Z"
+      "written_at": "2026-12-10T02:16:23.614Z"
     }
   },
-  "actions": [
-    {
-      "id": "waivers:add:LV",
-      "source": "waivers",
-      "report": "2026-12-09-waivers.md",
-      "kind": "add",
-      "week": 14,
-      "player": "LV",
-      "name": "Las Vegas Raiders",
-      "pos": "DEF",
-      "team": "LV",
-      "drop": "7002",
-      "drop_name": "Juwan Johnson",
-      "mode": "fcfs",
-      "displaces": "DEN",
-      "displaces_name": "Denver Broncos",
-      "evidence": {
-        "note": "Las Vegas is a 2.5 to 3.5 point home favorite against the Chargers, 31st in scoring; one preview ranks the Raiders defense bottom four, so this is a matchup play.",
-        "url": "https://www.si.com/betting/chargers-vs-raiders-prediction-odds-spread-injuries-trends-for-nfl-week-14-2026",
-        "as_of": "2026-12-09"
-      },
-      "consumes": [
-        "7002"
-      ],
-      "urgency": "now",
-      "deadline_label": "first-come-first-served until Dec 16",
-      "why": "The Chargers' offense gives defenses more points than any other (11.3 a game); Las Vegas is a favorite at home. Denver stays on the roster for Weeks 15 to 17.",
-      "case": {
-        "starts": "Starts over Denver Broncos at DEF",
-        "tradeoff": {
-          "net": "neutral",
-          "fixes": [],
-          "opens": []
-        },
-        "need": "DEF: you have 1 — your thinnest spot · fixes nothing on the calendar",
-        "cost": "$0, first come first served · drops Juwan Johnson (TE, bench, 6.3/g in 11 games)",
-        "later": "opens no holes",
-        "points": "0 this week · +0.3 rest of season · +0.3 playoffs",
-        "value": {
-          "this_week": 0,
-          "next_3": 0.3,
-          "rest_of_season": 0.3,
-          "playoffs": 0.3,
-          "playoff_weeks": [
-            {
-              "week": 15,
-              "delta": 0
-            },
-            {
-              "week": 16,
-              "delta": 0.3
-            },
-            {
-              "week": 17,
-              "delta": 0
-            }
-          ],
-          "weeks": [
-            {
-              "week": 14,
-              "delta": 0
-            },
-            {
-              "week": 15,
-              "delta": 0
-            },
-            {
-              "week": 16,
-              "delta": 0.3
-            },
-            {
-              "week": 17,
-              "delta": 0
-            }
-          ],
-          "by_week": [
-            {
-              "week": 16,
-              "delta": 0.3
-            }
-          ]
-        }
-      }
-    }
-  ]
+  "actions": []
 }
