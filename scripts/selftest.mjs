@@ -18,7 +18,7 @@ import { matchupSheet } from './matchups.mjs';
 import { lifecycleState, buildIndex, freeAgencyIsOpen, pointsFindings, positionsThinAfterReplacing } from './actions.mjs';
 import { denialRow, bidHistory } from './denial-core.mjs';
 import { leagueFacts, diffFacts, describeDiff, pickNewLeague, buildLeagueBlock } from './league-facts.mjs';
-import { scoreLine, bestLineup, weekPoints, moveValue, swapTable, dropTable, defenseAllowed, matchupAdjusted, lineupWithMatchups, tradeValue } from './value-core.mjs';
+import { scoreLine, bestLineup, weekPoints, moveValue, swapTable, dropTable, defenseAllowed, matchupAdjusted, roleGames, lineupWithMatchups, tradeValue } from './value-core.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const verbose = process.argv.includes('-v');
@@ -1339,7 +1339,7 @@ console.log('\nwho a quarterback plays is computed, ranked and on the sheet');
     team_schedule_played: { AAA: { 1: 'BBB', 2: 'CCC' } },
     production: { qa: { pts: { 1: 24, 2: 12 } } },
   };
-  const m = matchupAdjusted(snap, { id: 'qa', position: 'QB', team: 'AAA' });
+  const m = matchupAdjusted(snap, { id: 'qa', position: 'QB', team: 'AAA' }, undefined, { minGames: 1 });
   // qa scored 36 against BBB (W1) and CCC (W2); applied to BBB this week.
   const expectedRatio = 36 / (d.BBB.QB.avg + d.CCC.QB.avg);
   check('the adjusted estimate is his ratio over past opponents times this opponent',
@@ -1354,12 +1354,24 @@ console.log('\nwho a quarterback plays is computed, ranked and on the sheet');
   const movedSnap = { ...snap, team_schedule_played: { AAA: { 1: 'BBB', 2: 'BYE' } } };
   check('no estimate for a player who changed teams mid-season',
     matchupAdjusted(movedSnap, { id: 'qa', position: 'QB', team: 'AAA' }) === null);
+  // 2026-12-13: Richardson's 0.7 and 0.2 came in backup cameos; the resulting 6.9 kept him on the
+  // bench for 31.9. Cameo games don't count, and under three games in the role is withheld.
+  {
+    const cam = { ...snap, production: { qa: { pts: { 1: 0.7, 2: 0.2, 3: 18 }, snap: { 1: 0.1, 2: 0.08, 3: 0.95 } } },
+      team_schedule_played: { AAA: { 1: 'BBB', 2: 'CCC', 3: 'BBB' } } };
+    check('a backup quarterback\'s cameo games are not his level', roleGames(cam, { id: 'qa', position: 'QB', team: 'AAA' }).join() === '3');
+    check('fewer than three starts: the estimate is withheld, not guessed',
+      matchupAdjusted(cam, { id: 'qa', position: 'QB', team: 'AAA' }) === null);
+    const wr = { ...cam, production: { qa: { pts: { 1: 4, 2: 5, 3: 6 }, snap: { 1: 0.2, 2: 0.2, 3: 0.2 } } } };
+    check('a receiver keeps every game regardless of snap share', roleGames(wr, { id: 'qa', position: 'WR', team: 'AAA' }).length === 3);
+  }
 }
 {
   // 2026-10-29: chat answered start/sit from the projection-only lineup while the
   // matchup picked the bench QB. The lineup view must carry the matchup and flag it.
   const qb = (id, team) => ({ id, name: id, position: 'QB', team, injury_status: null });
   const base = () => ({
+    min_role_games: 1, // one-game fixtures; the real floor is MIN_ROLE_GAMES
     week: 3, my_roster_id: 1,
     league: { roster_positions: ['QB', 'BN'] },
     teams: [{ roster_id: 1, starters: [qb('proj', 'AAA')], bench: [qb('match', 'CCC')], reserve: [] }],
@@ -2860,7 +2872,7 @@ console.log('\npoints — every add, drop and trade is scored against the best l
   const pre = pointsFindings({ kind: 'trade', give: ['qb'], get: ['xq'] }, snap, index);
   check('with no matchup data, qb for xq passes on projections alone', pre.fails.length === 0, pre.fails.join('\n'));
   const msnap = {
-    ...snap,
+    ...snap, min_role_games: 1,
     defense_vs_position: { YYY: { QB: { avg: 26, rank: 1, of: 2 } }, ZZZ: { QB: { avg: 2, rank: 2, of: 2 } } },
     team_schedule: { XQ: { 15: 'ZZZ' } },
     team_schedule_played: { XQ: { 1: 'YYY' } },

@@ -302,6 +302,11 @@ for (const id of productionIds) {
   };
   const use = usageOf(weekStats, id, players[id]?.position);
   if (use) production[id].usage = use;
+  // Share of his team's snaps, week by week: lets the matchup estimate tell a
+  // starter's games from a backup's cameos (2026-12-13, Richardson).
+  const snap = {};
+  weekStats.forEach((s, i) => { const l = s?.[id]; if (l?.gp > 0 && l.tm_off_snp > 0) snap[i + 1] = Math.round(((l.off_snp ?? 0) / l.tm_off_snp) * 100) / 100; });
+  if (Object.keys(snap).length) production[id].snap = snap;
 }
 
 // How much a skill player is actually used, season and last three games:

@@ -27,7 +27,7 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseOpponent } from './stream.mjs';
-import { projectedLineup, weekPoints, matchupAdjusted, CURRENT_WEEK_OUT } from './value-core.mjs';
+import { projectedLineup, weekPoints, matchupAdjusted, roleGames, MIN_ROLE_GAMES, CURRENT_WEEK_OUT } from './value-core.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -71,6 +71,7 @@ export function matchupSheet(snapshot, { week } = {}) {
       // What the defense he faces allows his position, and his opponent-
       // adjusted estimate. Null for K/DEF, a bye, or no games yet.
       vs_defense: matchupAdjusted(snapshot, p, wk),
+      role_games: ['QB', 'RB', 'WR', 'TE'].includes(p.position) ? roleGames(snapshot, p).length : null,
       usage: snapshot.production?.[p.id]?.usage ?? null,
     };
   });
@@ -208,12 +209,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           const v = p.vs_defense;
           const u = p.usage?.last3;
           const slot = p.projected_slot ?? 'bench';
-          const m = v ? `${(v.home ? '' : '@') + v.opponent}`.padEnd(5) + ` ${String(v.allows).padStart(7)}  ${String(v.rank).padStart(2)}/${v.of}  ${v.ratio.toFixed(2).padStart(5)}  ${String(v.estimate).padStart(4)}` : 'no matchup data'.padEnd(37);
+          const m = v ? `${(v.home ? '' : '@') + v.opponent}`.padEnd(5) + ` ${String(v.allows).padStart(7)}  ${String(v.rank).padStart(2)}/${v.of}  ${v.ratio.toFixed(2).padStart(5)}  ${String(v.estimate).padStart(4)}` : (p.role_games != null && p.role_games < MIN_ROLE_GAMES && p.proj > 0 ? `THIN: ${p.role_games} game${p.role_games === 1 ? '' : 's'} in role`.padEnd(37) : 'no matchup data'.padEnd(37));
           const use = u ? `  | ${String(u.snap_pct ?? '-').padStart(7)}  ${String(u.tgt).padStart(6)}  ${String(u.att).padStart(6)}  ${String(u.rz).padStart(5)}` : '';
           console.log(`      ${p.name.padEnd(20)} ${p.position.padEnd(4)} ${String(p.proj).padStart(5)}  ${slot.padEnd(10)}  ${m}${use}`);
         }
       }
       console.log('    allows/g, rank: what that opponent gives up to the position (rank 1 = most); for DEF, what defenses score against that offense.');
+      console.log(`    THIN = fewer than ${MIN_ROLE_GAMES} games as the starter: the adjusted estimate is withheld, the projection and usage decide, and the report says so. Never read a backup's cameo games as his level.`);
       console.log('    ratio: his points over what his past opponents allow the position; adj. = ratio x this opponent. L3 = last three games.');
       console.log('    Rough: five or six games a side. When the projection and adj. disagree, that is a close call to research, not a verdict.');
     }

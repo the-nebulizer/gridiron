@@ -405,7 +405,23 @@ export function defenseAllowed(schedule, weekStats, playerInfo, scoring) {
 // samples and the player's own games sit inside the defense averages, so this
 // is a second opinion beside the projection, never a replacement for it.
 // Returns null when there is nothing to compare (no games, no opponent).
-export function matchupAdjusted(snapshot, player, week = snapshot.week) {
+// The games that say what a player does when he has the job. A quarterback
+// who played under half his team's snaps was a backup that day, and his points
+// say nothing about how he scores as the starter: Anthony Richardson's 0.7 and
+// 0.2 in cameo games produced a 6.9 "estimate" for a week he scored 31.9 as
+// the starter (2026-12-13), after the same number had kept him on the bench
+// twice. Other positions keep every game (a back or receiver's role is
+// his share, not a switch).
+export const MIN_ROLE_GAMES = 3;
+export const STARTER_SNAP_SHARE = 0.5;
+export function roleGames(snapshot, player) {
+  const prod = snapshot.production?.[player?.id] ?? {};
+  const pts = prod.pts ?? {};
+  const snap = prod.snap ?? {};
+  return Object.keys(pts).filter((w) => player?.position !== 'QB' || typeof snap[w] !== 'number' || snap[w] >= STARTER_SNAP_SHARE);
+}
+
+export function matchupAdjusted(snapshot, player, week = snapshot.week, { minGames = snapshot.min_role_games ?? MIN_ROLE_GAMES } = {}) {
   const dvp = snapshot.defense_vs_position;
   const pos = player?.position;
   const team = player?.team;
@@ -420,16 +436,21 @@ export function matchupAdjusted(snapshot, player, week = snapshot.week) {
   // (2026-11-20: Kirk Cousins, Raiders to Vikings). No estimate beats a wrong one.
   const played = snapshot.team_schedule_played?.[team] ?? {};
   if (Object.entries(pts).some(([w, p]) => p && played[w] === 'BYE')) return null;
+  const inRole = new Set(roleGames(snapshot, player));
   let scored = 0, expected = 0, games = 0;
   for (const [w, p] of Object.entries(pts)) {
+    if (!inRole.has(w)) continue;
     const faced = snapshot.team_schedule_played?.[team]?.[w];
     if (!faced || faced === 'BYE') continue;
     const allowed = dvp[faced.replace(/^@/, '')]?.[pos]?.avg;
     if (typeof allowed !== 'number' || allowed <= 0) continue;
     scored += p; expected += allowed; games++;
   }
+  // Under three games in his role is a guess, not a ratio: withheld, so the
+  // call falls back to the projection and usage and says the sample is thin.
+  if (games < minGames) return null;
   const vs = dvp[opp]?.[pos];
-  if (!games || !vs) return null;
+  if (!vs) return null;
   const ratio = scored / expected;
   return { opponent: opp, home: !raw.startsWith('@'), allows: vs.avg, rank: vs.rank, of: vs.of, ratio: Math.round(ratio * 100) / 100, games, estimate: r1(ratio * vs.avg) };
 }
