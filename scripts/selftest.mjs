@@ -18,6 +18,7 @@ import { matchupSheet } from './matchups.mjs';
 import { lifecycleState, buildIndex, freeAgencyIsOpen, pointsFindings, positionsThinAfterReplacing } from './actions.mjs';
 import { denialRow, bidHistory } from './denial-core.mjs';
 import { leagueFacts, diffFacts, describeDiff, pickNewLeague, buildLeagueBlock } from './league-facts.mjs';
+import { expectedPoints, tossUp } from './estimate-core.mjs';
 import { scoreLine, bestLineup, weekPoints, moveValue, swapTable, dropTable, defenseAllowed, matchupAdjusted, roleGames, lineupWithMatchups, tradeValue } from './value-core.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -1365,6 +1366,24 @@ console.log('\nwho a quarterback plays is computed, ranked and on the sheet');
     const wr = { ...cam, production: { qa: { pts: { 1: 4, 2: 5, 3: 6 }, snap: { 1: 0.2, 2: 0.2, 3: 0.2 } } } };
     check('a receiver keeps every game regardless of snap share', roleGames(wr, { id: 'qa', position: 'WR', team: 'AAA' }).length === 3);
   }
+}
+{
+  // 2026-12-13: every player gets an expected score with a range; cameo games are not form;
+  // thin history leans on the projection and says so; a zero projection stays zero.
+  const mk = (pts, snap, proj) => ({
+    week: 10, defense_vs_position: {}, team_schedule: { AAA: { 10: 'BBB' } },
+    team_schedule_played: { AAA: Object.fromEntries(Object.keys(pts).map((w) => [w, 'BBB'])) },
+    production: { q: { pts, snap, proj: { 10: proj } } },
+  });
+  const q = { id: 'q', name: 'Q', position: 'QB', team: 'AAA', injury_status: null };
+  const cam = expectedPoints(mk({ 1: 0.7, 2: 0.2 }, { 1: 0.1, 2: 0.08 }, 16), q);
+  check('cameo-only history: the projection stands and the report is told history is thin',
+    cam.mean === 16 && cam.games === 0 && cam.notes.some((n) => /only 0 game/.test(n)), JSON.stringify(cam));
+  const solid = expectedPoints(mk({ 1: 24, 2: 26, 3: 22, 4: 25, 5: 23, 6: 24, 7: 25, 8: 26 }, {}, 20), q);
+  check('a long role history pulls the estimate toward his form, and the range brackets it',
+    solid.mean > 20 && solid.mean < 24 && solid.low < solid.mean && solid.high > solid.mean, JSON.stringify(solid));
+  check('a zero projection (bye, out) is a certain zero', expectedPoints(mk({ 1: 20 }, {}, 0), q).mean === 0);
+  check('a toss-up is a gap small against the spread', tossUp({ mean: 17.6, low: 12, high: 23 }, { mean: 17.2, low: 11, high: 23 }) && !tossUp({ mean: 25, low: 20, high: 30 }, { mean: 10, low: 6, high: 14 }));
 }
 {
   // 2026-10-29: chat answered start/sit from the projection-only lineup while the

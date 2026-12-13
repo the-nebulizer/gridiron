@@ -90,6 +90,8 @@ node scripts/value.mjs --lineup             # best lineup by projection, each pl
 
 No routine describes a player's production, names a drop, or ranks a start from memory; it quotes these numbers, and says what the projection misses when it overrules them (`value_note`, which the card shows). The compiler refuses the patterns that shipped on 2026-10-13: a drop far worse than the best one, a swap that loses points now and later, a kicker bid the night before free agency reopens, and a trade that doesn't project better over the season and in every playoff week (a cost this week alone is a note on the card, not a refusal, when the deal is clearly better overall). Projections are a baseline, not truth: news still matters, and close numbers mean close calls — say so.
 
+`node scripts/estimate.mjs` (Ben, 2026-12-13) puts an **expected score and a range on every player at every position** — projection blended with his own opponent-adjusted form, trusted only as far as his games in his role go (a backup's cameo games never count) — and lists the toss-ups. Lineup, waiver and trade answers are made on those numbers and say plainly how sure they are: the range, the confidence, and what would move it. Never state a call more firmly than the range allows.
+
 ## Blocking and trade chips: never pass on a contested player on lineup value alone
 
 A player who adds nothing to Ben's lineup can still matter: a rival who would start him gains points against Ben, and a hot player is a trade piece (2026-11-05: four reports passed on Devin Singletary as "not a need", then annaf23 — the team the Bowers offer was with — won him for $15 after a second manager also bid). So every waiver run and every "should I bid for X" answer runs:
