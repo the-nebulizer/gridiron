@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-13T15:14:14.467Z",
+  "compiled_at": "2026-12-14T12:01:36.197Z",
   "season": "2026",
   "week": 14,
   "games_have_started": true,
@@ -45,12 +45,12 @@
       "written_at": "2026-12-10T02:16:50.000Z"
     },
     "trades": {
-      "report": "2026-12-10-trades.md",
+      "report": "2026-12-14-trades.md",
       "week": 14,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-10T02:16:50.000Z"
+      "written_at": "2026-12-14T12:01:31.063Z"
     },
     "inactives": {
       "report": "2026-12-13-inactives.md",
@@ -58,7 +58,7 @@
       "verdict": "Nobody on your starting lineup is ruled out. The only flag is Brock Bowers (questionable, ankle) — but the real deadline on him isn't his own 4:05pm kickoff, it's 1:00pm ET, when Mike Gesicki's game locks him in on the bench for good. On the numbers, hold Bowers rather than pre-empt him.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-13T15:14:08.122Z"
+      "written_at": "2026-12-13T15:14:17.000Z"
     }
   },
   "actions": []
