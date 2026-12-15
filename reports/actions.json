@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-15T19:19:40.373Z",
+  "compiled_at": "2026-12-15T22:53:03.769Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -31,10 +31,10 @@
     "waivers": {
       "report": "2026-12-15-waivers.md",
       "week": 15,
-      "verdict": "Denver's already in at defense — that flip is live and correct. The one thing still open: claim Jason Sanders over Will Reichard at $0 before tonight's deadline.",
+      "verdict": "Hold. Keep Will Reichard — if you already put in the Sanders claim, cancel it before Wednesday's run. A season-long test found a kicker's matchup tells you nothing the projection doesn't, and Sleeper projects Reichard ahead.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-15T19:19:23.782Z"
+      "written_at": "2026-12-15T22:52:56.000Z"
     },
     "lineup": {
       "report": "2026-12-15-lineup.md",
@@ -42,7 +42,7 @@
       "verdict": "Hold the lineup as it now stands. Starting Anthony Richardson over Jared Goff at Super Flex is the right call on both models, and Denver over Las Vegas at defense is still correct. Nothing to change before kickoff.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-15T19:19:05.330Z"
+      "written_at": "2026-12-15T19:20:07.000Z"
     },
     "trades": {
       "report": "2026-12-15-trades.md",
@@ -50,7 +50,7 @@
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-15T19:19:28.154Z"
+      "written_at": "2026-12-15T19:20:07.000Z"
     },
     "inactives": {
       "report": "2026-12-15-inactives.md",
@@ -58,99 +58,8 @@
       "verdict": "No NFL games are underway or imminent today — it's Tuesday, and Week 15's first kickoff isn't until Thursday night. Nothing to check yet.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-15T19:19:32.590Z"
+      "written_at": "2026-12-15T19:20:07.000Z"
     }
   },
-  "actions": [
-    {
-      "id": "waivers:add:5119",
-      "source": "waivers",
-      "report": "2026-12-15-waivers.md",
-      "kind": "add",
-      "week": 15,
-      "player": "5119",
-      "name": "Jason Sanders",
-      "pos": "K",
-      "team": "NYJ",
-      "drop": "11792",
-      "drop_name": "Will Reichard",
-      "mode": "waiver",
-      "faab": 0,
-      "value_note": "Season projections favor Reichard, but Detroit allows the fewest K points of any defense (3.7/g, 32nd of 32); the matchup-adjusted estimate has Sanders ahead 10.9 to 7.7.",
-      "displaces": "11792",
-      "displaces_name": "Will Reichard",
-      "evidence": {
-        "note": "Sanders has made 4 field goals in each of his last three games as New York's clear starting kicker since late September.",
-        "url": "https://www.tsn.ca/nfl/article/sanders-missed-a-season-was-cut-three-times-and-is-now-jets-confident-reliable-scoring-machine/",
-        "as_of": "2026-12-14"
-      },
-      "consumes": [
-        "11792"
-      ],
-      "urgency": "by_tuesday",
-      "deadline_label": "before tonight's waiver deadline (processes Wed)",
-      "why": "Reichard draws Detroit, the stingiest defense on kickers in the league this season; Sanders is NYJ's established starter with a plus matchup and zero competing bids.",
-      "case": {
-        "starts": "Starts over Will Reichard at K",
-        "tradeoff": {
-          "net": "neutral",
-          "fixes": [],
-          "opens": []
-        },
-        "need": "K: you have 1 — your thinnest spot · fixes nothing on the calendar",
-        "cost": "$0 of $15 · league average $22 left · #7 most-added in Sleeper this week · drops Will Reichard (K, starter, 9.8/g in 13 games)",
-        "later": "opens no holes · drops your only K",
-        "points": "-1 this week · -4.5 rest of season · -4.5 playoffs",
-        "value": {
-          "this_week": -1,
-          "next_3": -4.5,
-          "rest_of_season": -4.5,
-          "playoffs": -4.5,
-          "playoff_weeks": [
-            {
-              "week": 15,
-              "delta": -1
-            },
-            {
-              "week": 16,
-              "delta": -2.3
-            },
-            {
-              "week": 17,
-              "delta": -1.2
-            }
-          ],
-          "weeks": [
-            {
-              "week": 15,
-              "delta": -1
-            },
-            {
-              "week": 16,
-              "delta": -2.3
-            },
-            {
-              "week": 17,
-              "delta": -1.2
-            }
-          ],
-          "by_week": [
-            {
-              "week": 15,
-              "delta": -1
-            },
-            {
-              "week": 16,
-              "delta": -2.3
-            },
-            {
-              "week": 17,
-              "delta": -1.2
-            }
-          ]
-        },
-        "override": "Season projections favor Reichard, but Detroit allows the fewest K points of any defense (3.7/g, 32nd of 32); the matchup-adjusted estimate has Sanders ahead 10.9 to 7.7."
-      }
-    }
-  ]
+  "actions": []
 }
