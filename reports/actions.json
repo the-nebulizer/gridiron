@@ -1,7 +1,7 @@
 {
-  "compiled_at": "2026-12-14T12:01:36.197Z",
+  "compiled_at": "2026-12-15T12:13:56.396Z",
   "season": "2026",
-  "week": 14,
+  "week": 15,
   "games_have_started": true,
   "roster": {
     "starters": [
@@ -29,19 +29,19 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-12-10-waivers.md",
-      "week": 14,
-      "verdict": "Tuesday's Raiders-defense swap is in and done. Nothing else clears the bar today.",
+      "report": "2026-12-15-waivers.md",
+      "week": 15,
+      "verdict": "Claim Jason Sanders over Will Reichard at $0 — Reichard's matchup is the worst a kicker can draw this season. Flip the DEF start to Denver over the Raiders. Nothing else is worth a bid or a roster spot this week.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-10T02:16:50.000Z"
+      "written_at": "2026-12-15T12:13:49.666Z"
     },
     "lineup": {
       "report": "2026-12-10-lineup.md",
       "week": 14,
       "verdict": "The Raiders-defense swap from Tuesday's waiver report is live and correct in your starting lineup. Everything else holds into tonight's kickoff.",
       "next_check": "Inactives, Sun 10am",
-      "stale": false,
+      "stale": true,
       "written_at": "2026-12-10T02:16:50.000Z"
     },
     "trades": {
@@ -49,17 +49,133 @@
       "week": 14,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
-      "stale": false,
-      "written_at": "2026-12-14T12:01:31.063Z"
+      "stale": true,
+      "written_at": "2026-12-14T12:01:39.000Z"
     },
     "inactives": {
       "report": "2026-12-13-inactives.md",
       "week": 14,
       "verdict": "Nobody on your starting lineup is ruled out. The only flag is Brock Bowers (questionable, ankle) — but the real deadline on him isn't his own 4:05pm kickoff, it's 1:00pm ET, when Mike Gesicki's game locks him in on the bench for good. On the numbers, hold Bowers rather than pre-empt him.",
       "next_check": "Trades, Mon 7am",
-      "stale": false,
+      "stale": true,
       "written_at": "2026-12-13T15:14:17.000Z"
     }
   },
-  "actions": []
+  "actions": [
+    {
+      "id": "waivers:add:5119",
+      "source": "waivers",
+      "report": "2026-12-15-waivers.md",
+      "kind": "add",
+      "week": 15,
+      "player": "5119",
+      "name": "Jason Sanders",
+      "pos": "K",
+      "team": "NYJ",
+      "drop": "11792",
+      "drop_name": "Will Reichard",
+      "mode": "waiver",
+      "faab": 0,
+      "value_note": "Season projections favor Reichard, but Detroit allows the fewest K points of any defense (3.7/g, 32nd of 32); the matchup-adjusted estimate has Sanders ahead 10.9 to 7.7.",
+      "displaces": "11792",
+      "displaces_name": "Will Reichard",
+      "evidence": {
+        "note": "Sanders has made 4 field goals in each of his last three games as New York's clear starting kicker since late September.",
+        "url": "https://www.tsn.ca/nfl/article/sanders-missed-a-season-was-cut-three-times-and-is-now-jets-confident-reliable-scoring-machine/",
+        "as_of": "2026-12-14"
+      },
+      "consumes": [
+        "11792"
+      ],
+      "urgency": "by_tuesday",
+      "deadline_label": "before tonight's waiver deadline (processes Wed)",
+      "why": "Reichard draws Detroit, the stingiest defense on kickers in the league this season; Sanders is NYJ's established starter with a plus matchup and zero competing bids.",
+      "case": {
+        "starts": "Starts over Will Reichard at K",
+        "tradeoff": {
+          "net": "neutral",
+          "fixes": [],
+          "opens": []
+        },
+        "need": "K: you have 1 — your thinnest spot · fixes nothing on the calendar",
+        "cost": "$0 of $15 · league average $22 left · #15 most-added in Sleeper this week · drops Will Reichard (K, starter, 9.8/g in 13 games)",
+        "later": "opens no holes · drops your only K",
+        "points": "-1 this week · -4.5 rest of season · -4.5 playoffs",
+        "value": {
+          "this_week": -1,
+          "next_3": -4.5,
+          "rest_of_season": -4.5,
+          "playoffs": -4.5,
+          "playoff_weeks": [
+            {
+              "week": 15,
+              "delta": -1
+            },
+            {
+              "week": 16,
+              "delta": -2.3
+            },
+            {
+              "week": 17,
+              "delta": -1.2
+            }
+          ],
+          "weeks": [
+            {
+              "week": 15,
+              "delta": -1
+            },
+            {
+              "week": 16,
+              "delta": -2.3
+            },
+            {
+              "week": 17,
+              "delta": -1.2
+            }
+          ],
+          "by_week": [
+            {
+              "week": 15,
+              "delta": -1
+            },
+            {
+              "week": 16,
+              "delta": -2.3
+            },
+            {
+              "week": 17,
+              "delta": -1.2
+            }
+          ]
+        },
+        "override": "Season projections favor Reichard, but Detroit allows the fewest K points of any defense (3.7/g, 32nd of 32); the matchup-adjusted estimate has Sanders ahead 10.9 to 7.7."
+      }
+    },
+    {
+      "id": "waivers:start:DEN",
+      "source": "waivers",
+      "report": "2026-12-15-waivers.md",
+      "kind": "start",
+      "week": 15,
+      "player": "DEN",
+      "name": "Denver Broncos",
+      "pos": "DEF",
+      "team": "DEN",
+      "slot": "DEF",
+      "for": "LV",
+      "for_name": "Las Vegas Raiders",
+      "consumes": [
+        "LV",
+        "DEN"
+      ],
+      "urgency": "this_week",
+      "deadline_label": "before Sunday 1:00pm ET kickoff",
+      "why": "Denver and Las Vegas play each other; both models have Denver's defense ahead of the Raiders' this week by a clear margin (matchup-adjusted 8.3 vs 4.8).",
+      "case": {
+        "starts": "Denver Broncos in at DEF, Las Vegas Raiders to the bench",
+        "need": "Las Vegas Raiders: healthy, LV bye W13"
+      }
+    }
+  ]
 }
