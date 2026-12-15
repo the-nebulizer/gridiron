@@ -19,6 +19,7 @@ import { lifecycleState, buildIndex, freeAgencyIsOpen, pointsFindings, positions
 import { denialRow, bidHistory } from './denial-core.mjs';
 import { leagueFacts, diffFacts, describeDiff, pickNewLeague, buildLeagueBlock } from './league-facts.mjs';
 import { bracketOpponent } from './sleeper.mjs';
+import { ridge, buildModel, forecastPlayer, bestLineupToWin, winProbability, Phi } from './forecast-core.mjs';
 import { expectedPoints, tossUp } from './estimate-core.mjs';
 import { scoreLine, bestLineup, weekPoints, moveValue, swapTable, dropTable, defenseAllowed, matchupAdjusted, roleGames, lineupWithMatchups, tradeValue } from './value-core.mjs';
 
@@ -1367,6 +1368,28 @@ console.log('\nwho a quarterback plays is computed, ranked and on the sheet');
     const wr = { ...cam, production: { qa: { pts: { 1: 4, 2: 5, 3: 6 }, snap: { 1: 0.2, 2: 0.2, 3: 0.2 } } } };
     check('a receiver keeps every game regardless of snap share', roleGames(wr, { id: 'qa', position: 'WR', team: 'AAA' }).length === 3);
   }
+}
+{
+  // 2026-12-15: the forecast model (docs/MODEL.md). Fitted only on games before the week it forecasts.
+  const c = ridge([[1, 1], [1, 2], [1, 3], [1, 4]], [3, 5, 7, 9], 0, 2);
+  check('ridge recovers a straight line', Math.abs(c[0] - 1) < 1e-6 && Math.abs(c[1] - 2) < 1e-6, JSON.stringify(c));
+  check('win probability is symmetric', Math.abs(Phi(0.7) + Phi(-0.7) - 1) < 1e-9 && Math.abs(Phi(0) - 0.5) < 1e-9);
+  // synthetic league: actual = projection + noise; a later week must not see its own results
+  const rowsF = [];
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 8;
+  for (let w = 1; w <= 6; w++) for (let i = 0; i < 120; i++) {
+    const pos = ['QB', 'RB', 'WR', 'TE', 'K', 'DEF'][i % 6]; const proj = 6 + (i % 17);
+    rowsF.push({ season: 2026, w, id: `p${i}`, name: `p${i}`, pos, team: `T${i % 32}`, opp: `T${(i + 1) % 32}`, played: w < 6 ? true : null, act: w < 6 ? proj + rnd() : null, proj, snap: 0.8, att: 5, tgt: 5, rz: 1, patt: pos === 'QB' ? 30 : 0, itt: 22.5, gid: `g${w}-${i % 16}` });
+  }
+  const m6 = buildModel(rowsF, 2026, 6);
+  const one = rowsF.find((r) => r.w === 6 && r.pos === 'WR' && r.proj === 14);
+  const e = forecastPlayer(m6, one);
+  check('with no signal beyond it, the expected score stays near the projection', Math.abs(e.mu - 14) < 2.5 && e.sd > 1, JSON.stringify({ mu: e.mu, sd: e.sd }));
+  check('the model ignores games in or after the forecast week', buildModel(rowsF.map((r) => (r.w === 6 ? { ...r, act: 999, played: true } : r)), 2026, 6).expected(one) === m6.expected(one));
+  const P = (id, position, mu) => ({ id, name: id, position, mu, sd: 2 + mu * 0.3, team: id, gid: null });
+  const slotsF = ['QB', 'RB'];
+  const pick = bestLineupToWin(m6, slotsF, [P('q1', 'QB', 20), P('q2', 'QB', 15), P('r1', 'RB', 10)], [P('x', 'QB', 18), P('y', 'RB', 9)]);
+  check('the lineup to win starts the clearly better player', pick.lineup[0].player.id === 'q1' && pick.p > 0.5 && pick.p < 1, JSON.stringify({ p: pick.p }));
 }
 {
   // 2026-12-15: in playoff weeks the matchups endpoint still returns the regular-season pairing;

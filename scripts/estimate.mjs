@@ -16,6 +16,7 @@ const est = new Map(me.map((p) => [p.id, expectedPoints(snapshot, p, week)]));
 const lineup = bestLineup(slots, me, (p) => est.get(p.id).mean);
 const slotOf = new Map(lineup.lineup.filter((l) => l.player).map((l) => [l.player.id, l.slot]));
 const fmt = (e) => `${String(e.mean).padStart(5)}  ${String(e.low).padStart(4)}–${String(e.high).padEnd(4)} ${e.confidence.padEnd(9)} ${e.opponent ?? 'BYE'}`;
+console.log('NOTE: superseded by scripts/forecast.mjs, which a two-season backtest chose over this blend (docs/MODEL.md). Kept for comparison only.\n');
 console.log(`Week ${week}: expected points (middle-half range). Lineup total ≈ ${Math.round(lineup.total * 10) / 10}\n`);
 console.log('BEST LINEUP BY EXPECTED POINTS (Sleeper order)');
 for (const l of lineup.lineup) { if (!l.player) { console.log(`  ${l.slot.padEnd(10)} —`); continue; } const e = est.get(l.player.id); console.log(`  ${l.slot.padEnd(10)} ${l.player.name.padEnd(24)} ${fmt(e)}`); }
