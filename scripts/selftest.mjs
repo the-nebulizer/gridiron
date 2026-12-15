@@ -18,6 +18,7 @@ import { matchupSheet } from './matchups.mjs';
 import { lifecycleState, buildIndex, freeAgencyIsOpen, pointsFindings, positionsThinAfterReplacing } from './actions.mjs';
 import { denialRow, bidHistory } from './denial-core.mjs';
 import { leagueFacts, diffFacts, describeDiff, pickNewLeague, buildLeagueBlock } from './league-facts.mjs';
+import { bracketOpponent } from './sleeper.mjs';
 import { expectedPoints, tossUp } from './estimate-core.mjs';
 import { scoreLine, bestLineup, weekPoints, moveValue, swapTable, dropTable, defenseAllowed, matchupAdjusted, roleGames, lineupWithMatchups, tradeValue } from './value-core.mjs';
 
@@ -1366,6 +1367,13 @@ console.log('\nwho a quarterback plays is computed, ranked and on the sheet');
     const wr = { ...cam, production: { qa: { pts: { 1: 4, 2: 5, 3: 6 }, snap: { 1: 0.2, 2: 0.2, 3: 0.2 } } } };
     check('a receiver keeps every game regardless of snap share', roleGames(wr, { id: 'qa', position: 'WR', team: 'AAA' }).length === 3);
   }
+}
+{
+  // 2026-12-15: in playoff weeks the matchups endpoint still returns the regular-season pairing;
+  // the opponent is read from the bracket. Round 2 is unknown until round 1 is played.
+  const br = [{ r: 1, t1: 12, t2: 4 }, { r: 1, t1: 3, t2: 9 }, { r: 2, t1: 8, t2: null, t2_from: { w: 1 } }];
+  check('playoff opponent comes from the bracket', bracketOpponent(br, 1, 12) === 4 && bracketOpponent(br, 1, 4) === 12);
+  check('no opponent before the round is set, or on a bye', bracketOpponent(br, 2, 8) === null && bracketOpponent(br, 1, 8) === null);
 }
 {
   // 2026-12-13: every player gets an expected score with a range; cameo games are not form;

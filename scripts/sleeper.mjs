@@ -19,6 +19,19 @@ export const getLeague = (leagueId) => get(`/league/${leagueId}`);
 export const getUserLeagues = (userId, season, sport = 'nfl') => get(`/user/${userId}/leagues/${sport}/${season}`);
 export const getRosters = (leagueId) => get(`/league/${leagueId}/rosters`);
 export const getUsers = (leagueId) => get(`/league/${leagueId}/users`);
+export const getWinnersBracket = (leagueId) => get(`/league/${leagueId}/winners_bracket`);
+
+// In playoff weeks Sleeper's matchups endpoint keeps returning the regular-season
+// schedule's pairings, not the bracket (2026-12-15: it paired Ben with GehrmannJake;
+// the bracket had him against elembach). The opponent comes from the bracket round
+// for that week. null when the round's teams aren't set yet or I have no game.
+export function bracketOpponent(bracket, round, rosterId) {
+  const m = (bracket ?? []).find((g) => g.r === round && (g.t1 === rosterId || g.t2 === rosterId));
+  if (!m) return null;
+  const opp = m.t1 === rosterId ? m.t2 : m.t1;
+  return typeof opp === 'number' ? opp : null;
+}
+
 export const getMatchups = (leagueId, week) => get(`/league/${leagueId}/matchups/${week}`);
 export const getTransactions = (leagueId, week) => get(`/league/${leagueId}/transactions/${week}`);
 // Ask for 200 (Sleeper actually caps at 100): a player outside the list reads

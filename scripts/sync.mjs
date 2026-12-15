@@ -19,12 +19,13 @@ const dataDir = path.join(root, 'data');
 const state = await sleeper.getState();
 const week = Number(process.argv[2]) || state.week || 1;
 
-const [league, rosters, users, matchups, trendingAdds, trendingDrops, players, schedule] =
+const [league, rosters, users, matchups, bracket, trendingAdds, trendingDrops, players, schedule] =
   await Promise.all([
     sleeper.getLeague(config.league_id),
     sleeper.getRosters(config.league_id),
     sleeper.getUsers(config.league_id),
     sleeper.getMatchups(config.league_id, week),
+    sleeper.getWinnersBracket(config.league_id).catch(() => []),
     sleeper.getTrending('add'),
     sleeper.getTrending('drop'),
     sleeper.getPlayers(path.join(dataDir, 'players.json')),
@@ -177,8 +178,14 @@ const myMatchup = matchups.find((m) => m.roster_id === config.roster_id);
 // A null matchup_id means no game this week (playoff bye, eliminated, week 18).
 // Matching on it would pair us with whichever other idle roster comes first —
 // a fabricated opponent. No id, no opponent.
-const oppMatchup =
-  myMatchup && myMatchup.matchup_id != null
+const playoffStart = league.settings?.playoff_week_start ?? 15;
+const inPlayoffs = week >= playoffStart;
+const oppRosterId = inPlayoffs
+  ? sleeper.bracketOpponent(bracket, week - playoffStart + 1, config.roster_id)
+  : null;
+const oppMatchup = inPlayoffs
+  ? (oppRosterId != null ? matchups.find((m) => m.roster_id === oppRosterId) : null)
+  : myMatchup && myMatchup.matchup_id != null
     ? matchups.find((m) => m.matchup_id === myMatchup.matchup_id && m.roster_id !== config.roster_id)
     : null;
 const oppTeam = oppMatchup ? teams.find((t) => t.roster_id === oppMatchup.roster_id) : null;
