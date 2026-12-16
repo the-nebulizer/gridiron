@@ -1,26 +1,26 @@
 {
-  "compiled_at": "2026-12-16T15:41:26.988Z",
+  "compiled_at": "2026-12-16T21:52:43.377Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
   "roster": {
     "starters": [
       "1166",
-      "11584",
+      "8228",
       "12527",
       "12526",
       "2449",
       "11604",
-      "8228",
+      "8132",
       "9229",
       "11792",
       "DEN"
     ],
     "bench": [
+      "11584",
       "13296",
       "3163",
       "4993",
-      "8132",
       "LV"
     ],
     "reserve": [
@@ -39,10 +39,10 @@
     "lineup": {
       "report": "2026-12-16-lineup.md",
       "week": 15,
-      "verdict": "Bucky Irving announced his retirement this morning, so he scores nothing. Move Jaylen Warren to running back and start Caleb Douglas at FLEX. No free agent beats Douglas this week. Keep Irving on the bench for now — Tampa Bay keeps his rights, and he could return.",
+      "verdict": "Bucky Irving announced his retirement this morning, so he scores nothing. Move Jaylen Warren to running back and start Tyler Allgeier at FLEX (Ben's pick in a coin flip with Douglas, who is Questionable). No free agent beats either this week. Keep Irving on the bench for now — Tampa Bay keeps his rights, and he could return.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-16T15:41:24.799Z"
+      "written_at": "2026-12-16T21:52:43.205Z"
     },
     "trades": {
       "report": "2026-12-15-trades.md",
@@ -68,6 +68,7 @@
       "report": "2026-12-16-lineup.md",
       "kind": "start",
       "week": 15,
+      "state": "done",
       "player": "8228",
       "name": "Jaylen Warren",
       "pos": "RB",
@@ -75,39 +76,32 @@
       "slot": "RB",
       "for": "11584",
       "for_name": "Bucky Irving",
-      "consumes": [
-        "11584",
-        "8228"
-      ],
+      "consumes": [],
       "urgency": "before_kickoff",
-      "why": "Irving retired (announced Dec 16) and scores nothing; Warren moves from FLEX into his running back spot.",
-      "case": {
-        "starts": "Jaylen Warren in at RB, Bucky Irving to the bench",
-        "need": "Bucky Irving: healthy, TB bye W10"
-      }
+      "why": "Irving retired (announced Dec 16) and scores nothing; Warren moves from FLEX into his running back spot."
     },
     {
-      "id": "lineup:start:13296",
+      "id": "lineup:start:8132",
       "source": "lineup",
       "report": "2026-12-16-lineup.md",
       "kind": "start",
       "week": 15,
       "after": "lineup:start:8228",
-      "player": "13296",
-      "name": "Caleb Douglas",
-      "pos": "WR",
-      "team": "MIA",
+      "player": "8132",
+      "name": "Tyler Allgeier",
+      "pos": "RB",
+      "team": "ARI",
       "slot": "FLEX",
       "for": "8228",
       "for_name": "Jaylen Warren",
       "consumes": [
         "8228",
-        "13296"
+        "8132"
       ],
       "urgency": "before_kickoff",
-      "why": "Douglas (about 7.6) is the best option left for FLEX, just ahead of Allgeier (7.2); if Douglas is ruled out, Allgeier goes there.",
+      "why": "Allgeier (about 7.3) and Douglas (7.5, Questionable) are a coin flip for FLEX; Allgeier carries no injury tag, so he removes the Friday risk.",
       "case": {
-        "starts": "Caleb Douglas in at FLEX, Jaylen Warren to the bench",
+        "starts": "Tyler Allgeier in at FLEX, Jaylen Warren to the bench",
         "need": "Jaylen Warren: healthy, PIT bye W9"
       }
     }
