@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-16T21:52:53.631Z",
+  "compiled_at": "2026-12-16T22:16:10.116Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -11,16 +11,16 @@
       "12526",
       "2449",
       "11604",
-      "8132",
+      "13296",
       "9229",
       "11792",
       "DEN"
     ],
     "bench": [
       "11584",
-      "13296",
       "3163",
       "4993",
+      "8132",
       "LV"
     ],
     "reserve": [
@@ -29,36 +29,36 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-12-15-waivers.md",
+      "report": "2026-12-16-waivers.md",
       "week": 15,
-      "verdict": "Hold. Keep Will Reichard — if you already put in the Sanders claim, cancel it before Wednesday's run. A season-long test found a kicker's matchup tells you nothing the projection doesn't, and Sleeper projects Reichard ahead.",
+      "verdict": "Hold. Nothing on the wire beats your roster, and the Cleveland running back chatter (Raheim Sanders, Dylan Sampson) isn't worth a bid yet — Judkins is Questionable, not ruled out.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-15T22:52:56.000Z"
+      "written_at": "2026-12-16T22:15:37.246Z"
     },
     "lineup": {
       "report": "2026-12-16-lineup.md",
       "week": 15,
-      "verdict": "Lineup is set. Bucky Irving announced his retirement this morning, so Jaylen Warren moved to running back and Tyler Allgeier starts at FLEX (Ben's pick in a coin flip with Douglas, who is Questionable). No free agent beats either this week. Irving stays on the bench for now — Tampa Bay keeps his rights, and he could return.",
-      "next_check": "Lineup, Thu 7am",
+      "verdict": "Lineup is set as you have it in Sleeper — Caleb Douglas is in at FLEX over Tyler Allgeier, and a fresh forecast run still calls that matchup a true coin flip, now tilting the same way you went.",
+      "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-16T21:52:51.863Z"
+      "written_at": "2026-12-16T22:15:12.722Z"
     },
     "trades": {
-      "report": "2026-12-15-trades.md",
+      "report": "2026-12-16-trades.md",
       "week": 15,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-15T19:20:07.000Z"
+      "written_at": "2026-12-16T22:15:58.118Z"
     },
     "inactives": {
-      "report": "2026-12-15-inactives.md",
+      "report": "2026-12-16-inactives.md",
       "week": 15,
-      "verdict": "No NFL games are underway or imminent today — it's Tuesday, and Week 15's first kickoff isn't until Thursday night. Nothing to check yet.",
+      "verdict": "No NFL games are underway or imminent today — it's Wednesday, and Week 15's first kickoff isn't until tomorrow night. Nothing to check yet.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-15T19:20:07.000Z"
+      "written_at": "2026-12-16T22:16:04.742Z"
     }
   },
   "actions": []
