@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-15T22:53:03.769Z",
+  "compiled_at": "2026-12-16T15:41:26.988Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -37,12 +37,12 @@
       "written_at": "2026-12-15T22:52:56.000Z"
     },
     "lineup": {
-      "report": "2026-12-15-lineup.md",
+      "report": "2026-12-16-lineup.md",
       "week": 15,
-      "verdict": "Hold the lineup as it now stands. Starting Anthony Richardson over Jared Goff at Super Flex is the right call on both models, and Denver over Las Vegas at defense is still correct. Nothing to change before kickoff.",
-      "next_check": "Inactives, Sun 10am",
+      "verdict": "Bucky Irving announced his retirement this morning, so he scores nothing. Move Jaylen Warren to running back and start Caleb Douglas at FLEX. No free agent beats Douglas this week. Keep Irving on the bench for now — Tampa Bay keeps his rights, and he could return.",
+      "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-15T19:20:07.000Z"
+      "written_at": "2026-12-16T15:41:24.799Z"
     },
     "trades": {
       "report": "2026-12-15-trades.md",
@@ -61,5 +61,55 @@
       "written_at": "2026-12-15T19:20:07.000Z"
     }
   },
-  "actions": []
+  "actions": [
+    {
+      "id": "lineup:start:8228",
+      "source": "lineup",
+      "report": "2026-12-16-lineup.md",
+      "kind": "start",
+      "week": 15,
+      "player": "8228",
+      "name": "Jaylen Warren",
+      "pos": "RB",
+      "team": "PIT",
+      "slot": "RB",
+      "for": "11584",
+      "for_name": "Bucky Irving",
+      "consumes": [
+        "11584",
+        "8228"
+      ],
+      "urgency": "before_kickoff",
+      "why": "Irving retired (announced Dec 16) and scores nothing; Warren moves from FLEX into his running back spot.",
+      "case": {
+        "starts": "Jaylen Warren in at RB, Bucky Irving to the bench",
+        "need": "Bucky Irving: healthy, TB bye W10"
+      }
+    },
+    {
+      "id": "lineup:start:13296",
+      "source": "lineup",
+      "report": "2026-12-16-lineup.md",
+      "kind": "start",
+      "week": 15,
+      "after": "lineup:start:8228",
+      "player": "13296",
+      "name": "Caleb Douglas",
+      "pos": "WR",
+      "team": "MIA",
+      "slot": "FLEX",
+      "for": "8228",
+      "for_name": "Jaylen Warren",
+      "consumes": [
+        "8228",
+        "13296"
+      ],
+      "urgency": "before_kickoff",
+      "why": "Douglas (about 7.6) is the best option left for FLEX, just ahead of Allgeier (7.2); if Douglas is ruled out, Allgeier goes there.",
+      "case": {
+        "starts": "Caleb Douglas in at FLEX, Jaylen Warren to the bench",
+        "need": "Jaylen Warren: healthy, PIT bye W9"
+      }
+    }
+  ]
 }
