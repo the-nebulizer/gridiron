@@ -19,6 +19,7 @@ import { lifecycleState, buildIndex, freeAgencyIsOpen, pointsFindings, positions
 import { denialRow, bidHistory } from './denial-core.mjs';
 import { leagueFacts, diffFacts, describeDiff, pickNewLeague, buildLeagueBlock } from './league-facts.mjs';
 import { bracketOpponent } from './sleeper.mjs';
+import { gameContext } from './forecast-data.mjs';
 import { ridge, buildModel, forecastPlayer, bestLineupToWin, winProbability, Phi } from './forecast-core.mjs';
 import { expectedPoints, tossUp } from './estimate-core.mjs';
 import { scoreLine, bestLineup, weekPoints, moveValue, swapTable, dropTable, defenseAllowed, matchupAdjusted, roleGames, lineupWithMatchups, tradeValue } from './value-core.mjs';
@@ -1373,6 +1374,12 @@ console.log('\nwho a quarterback plays is computed, ranked and on the sheet');
   // 2026-12-15: the forecast model (docs/MODEL.md). Fitted only on games before the week it forecasts.
   const c = ridge([[1, 1], [1, 2], [1, 3], [1, 4]], [3, 5, 7, 9], 0, 2);
   check('ridge recovers a straight line', Math.abs(c[0] - 1) < 1e-6 && Math.abs(c[1] - 2) < 1e-6, JSON.stringify(c));
+  // 2026-12-16: a week whose betting line isn't posted yet read as a team total of 0 and
+  // halved every Week 17 forecast. No line = no line.
+  const csvRows = [['season', 'game_type', 'week', 'home_team', 'away_team', 'spread_line', 'total_line', 'roof', 'home_rest', 'away_rest', 'game_id'],
+    ['2026', 'REG', '17', 'CHI', 'DET', '', '', 'outdoors', '7', '7', 'g17'], ['2026', 'REG', '16', 'DET', 'NYG', '6.5', '49.5', 'dome', '7', '7', 'g16']];
+  const gc = gameContext(csvRows, 2026);
+  check('an unposted betting line is missing, not zero', gc['17:DET'] === undefined && gc['16:DET'].itt === 28, JSON.stringify(gc));
   check('win probability is symmetric', Math.abs(Phi(0.7) + Phi(-0.7) - 1) < 1e-9 && Math.abs(Phi(0) - 0.5) < 1e-9);
   // synthetic league: actual = projection + noise; a later week must not see its own results
   const rowsF = [];
@@ -2916,29 +2923,29 @@ console.log('\npoints — every add, drop and trade is scored against the best l
   check('a trade that projects better now, later and in the playoffs passes', good.fails.length === 0, good.line);
 
   // 2026-11-20: Young-for-St. Brown read +16.7 for the playoffs on projections and -7.5 in
-  // Week 15 on matchups. The playoffs are single elimination, so any playoff week that is
-  // worse on either method fails. Here xq projects 26 every week, but his Week 15 opponent
-  // allows almost nothing, so on matchups he sits and qc (19) replaces qb (20) at SUPER_FLEX.
+  // Week 15 on the second method. The playoffs are single elimination, so any playoff week
+  // worse on either method fails. Since 2026-12-15 the two methods are the forecast
+  // (docs/MODEL.md) and Sleeper's raw projection. Here xq projects 26 every week on Sleeper,
+  // but the forecast has him at 2 in Week 15, so on the forecast qc (19) replaces qb (20).
   const pre = pointsFindings({ kind: 'trade', give: ['qb'], get: ['xq'] }, snap, index);
-  check('with no matchup data, qb for xq passes on projections alone', pre.fails.length === 0, pre.fails.join('\n'));
-  const msnap = {
-    ...snap, min_role_games: 1,
-    defense_vs_position: { YYY: { QB: { avg: 26, rank: 1, of: 2 } }, ZZZ: { QB: { avg: 2, rank: 2, of: 2 } } },
-    team_schedule: { XQ: { 15: 'ZZZ' } },
-    team_schedule_played: { XQ: { 1: 'YYY' } },
-    production: { ...production, xq: { ...production.xq, pts: { 1: 26 } } },
-  };
+  check('with no forecast, qb for xq passes on projections alone', pre.fails.length === 0, pre.fails.join('\n'));
+  const fweeks = {};
+  for (const w of [snap.week, 15, 16, 17]) { fweeks[w] = {}; for (const [id, p] of Object.entries(production)) if (p.proj?.[w] > 0) fweeks[w][id] = [p.proj[w], 5]; }
+  fweeks[15].xq = [2, 2];
+  const msnap = { ...snap, forecast: { week: snap.week, weeks: fweeks } };
   const tv = tradeValue(msnap, { give: ['qb'], get: ['xq'] });
   check('tradeValue reads each playoff week on its own, both methods',
-    tv.me.projection.playoff_weeks.every((x) => x.delta > 0)
-      && tv.me.matchup.playoff_weeks.find((x) => x.week === 15)?.delta < 0
-      && tv.worse_playoff_weeks.length === 1 && tv.worse_playoff_weeks[0].method === 'matchup',
+    tv.me.sleeper.playoff_weeks.every((x) => x.delta > 0)
+      && tv.me.forecast.playoff_weeks.find((x) => x.week === 15)?.delta < 0
+      && tv.worse_playoff_weeks.length === 1 && tv.worse_playoff_weeks[0].method === 'forecast',
     JSON.stringify(tv.worse_playoff_weeks));
   check('tradeValue scores the partner\'s side from their own roster',
-    tv.partner?.owner === 'them' && typeof tv.partner.projection.rest_of_season === 'number', JSON.stringify(tv.partner && tv.partner.projection));
+    tv.partner?.owner === 'them' && typeof tv.partner.forecast.rest_of_season === 'number', JSON.stringify(tv.partner && tv.partner.forecast));
   const po = pointsFindings({ kind: 'trade', give: ['qb'], get: ['xq'] }, msnap, buildIndex(msnap));
-  check('a trade worse in a playoff week on matchups is refused, however good the total',
-    po.fails.some((m) => /Week 15 on matchups/.test(m) && /single elimination/.test(m)), po.fails.join('\n'));
+  check('a trade worse in a playoff week on the forecast is refused, however good the total',
+    po.fails.some((m) => /Week 15 on the forecast/.test(m) && /single elimination/.test(m)), po.fails.join('\n'));
+  check('weekPoints reads the forecast when the sync built one, the projection when not',
+    weekPoints(msnap, { id: 'xq', position: 'QB' }, 15) === 2 && weekPoints(snap, { id: 'xq', position: 'QB' }, 15) === production.xq.proj[15]);
 
   // 2026-11-20 (Ben): "better this week doesn't need to cause the trade to fail if it's clearly
   // better overall. Leave a note." xq is on bye in Week 7: from Week 7, giving qb for xq costs

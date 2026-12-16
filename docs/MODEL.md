@@ -19,6 +19,35 @@ for each scenario… based on the results of all this backtesting."
    lineup. That one rule covers every scenario — favored, underdog, must-win, median week —
    because win probability already leans safe when ahead and bold when behind.
 
+## Roster moves: one objective for adds, drops, trades and blocks
+
+Added 2026-12-16 (Ben: "the best possible model for picking winning rosters each week,
+including trades, waivers and free agents"). Every sync now stores the forecast for every
+player for every remaining week (`snapshot.forecast`), so every number in the system —
+the drop table, the add/drop math, blocking, the trade checks and the card's refusals —
+reads the same model through `weekPoints`. Sleeper's raw projection is the fallback and
+the second opinion on trades.
+
+`scripts/forecast.mjs` judges every move on one number:
+
+- **Regular season:** expected wins over the remaining regular weeks — the head-to-head game
+  against the scheduled opponent plus the median game, each from the win probability above.
+- **Playoffs:** **title odds** — the chance of winning every remaining playoff game. This
+  week's opponent is known; later rounds use every team that can still reach my side of the
+  bracket, equally weighted (`bracketPath` in `scripts/forecast-run.mjs`).
+
+Each mode answers one question on that number: `--waivers` (every free agent who raises it,
+with his best drop), `--add` (every way to make room for one player), `--trade` (both sides,
+week by week), `--block` (what each free agent would cost me in each rival's hands — the
+rival's best drop assumed).
+
+What it does **not** value, so the report must: **insurance** (a backup who only plays if a
+starter is hurt scores nothing in a forecast that assumes everyone plays — `value.mjs` still
+prints cover value); **keeper value** past this season; the partner's willingness in a trade
+(their side is shown as expected points by week, not as their odds). Rival lineups are assumed
+to be their best by the same model. Moves worth under about half a point of title odds are
+noise.
+
 ## How it was chosen
 
 Walk-forward: every prediction for week W used only games before W. Two seasons (2025
@@ -69,6 +98,18 @@ Even calibrated, a single fantasy game is close to a coin flip unless the gap is
 - **Injury tags** (Questionable etc.) — Sleeper keeps no history of them.
 - **Weather** — wind and temperature are missing for most games in the line data.
 - **Other projection sources** — averaging several usually helps; no history available.
+
+## Projection log
+
+Every sync writes Sleeper's projections for this week and the next two to
+`history/projections/<season>/w<week>/<time>.json`, and every published report carries them
+to `main`. After a few weeks this measures how much more accurate a Sunday projection is
+than a Tuesday one — the gap the backtest could not see.
+
+## Fixes since
+
+- 2026-12-16: a week whose betting line isn't posted yet read as a team total of 0, halving
+  every Week 17 forecast. A missing line is now missing (the projection stands alone).
 
 ## Re-running it
 

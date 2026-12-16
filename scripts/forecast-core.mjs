@@ -79,7 +79,7 @@ export function buildModel(rows, season, week) {
     return xs / ws;
   };
   const games = (r) => (hist.get(`${r.season}:${r.id}`) ?? []).filter((g) => g.w < r.w).length;
-  for (const r of rows) if (r.t <= T && r.xfp === undefined) r.xfp = xfpOf(r);
+  for (const r of rows) if (r.xfp === undefined) r.xfp = xfpOf(r);
 
   const coef = {};
   for (const pos of POS) {
@@ -160,4 +160,49 @@ export function bestLineupToWin(model, slots, players, theirPlayers) {
     if (!best || (c.p ?? 0) > (best.p ?? 0) + 1e-6 || (Math.abs((c.p ?? 0) - (best.p ?? 0)) <= 1e-6 && c.mu > best.mu)) best = c;
   }
   return { ...best, opponent: opp };
+}
+
+// ---------------------------------------------------------------------------
+// Whole-season view: what a roster's chances are, week by week, and the one
+// number every roster move is judged on.
+//
+// plan: [{ week, kind: 'regular' | 'playoff', opponents: [[players]...], medianMu? }]
+//   opponents — every roster I could face that week, each equally likely (one in a
+//   known matchup; the teams still alive in a playoff round whose pairing isn't set)
+//   medianMu  — the league median's expected score, for a regular week with a median game
+// myPlayersFor(week) -> my players as forecast for that week
+//
+// Returns per-week win chances and:
+//   titleOdds    — the chance of winning every remaining playoff game (single elimination)
+//   expectedWins — head-to-head plus median wins expected over the remaining regular weeks
+//   objective    — what a move is judged on: expected wins while regular weeks remain,
+//                  title odds once only playoff weeks are left
+export function seasonOutlook(model, slots, plan, myPlayersFor) {
+  const weeks = [];
+  let title = 1, wins = 0, anyPlayoff = false, anyRegular = false;
+  for (const wk of plan) {
+    const mine = myPlayersFor(wk.week);
+    const opps = (wk.opponents ?? []).filter((o) => o?.length);
+    let p = null, pMedian = null, mu = null;
+    if (opps.length === 1) {
+      const b = bestLineupToWin(model, slots, mine, opps[0]);
+      p = b.p; mu = b.mu;
+      var L = b.lineup.map((l) => l.player).filter(Boolean);
+    } else {
+      const lu = bestLineup(slots, mine, (x) => x.mu);
+      L = lu.lineup.map((l) => l.player).filter(Boolean);
+      mu = lineupStats(model, L).mu;
+      if (opps.length) {
+        let s = 0;
+        for (const o of opps) { const ol = bestLineup(slots, o, (x) => x.mu).lineup.map((l) => l.player).filter(Boolean); s += winProbability(model, L, ol).p; }
+        p = s / opps.length;
+      }
+    }
+    if (wk.medianMu != null) { const st = lineupStats(model, L); pMedian = Phi((st.mu - wk.medianMu) / (Math.sqrt(st.v + 64) * WIN_SPREAD_FACTOR)); }
+    if (wk.kind === 'playoff') { anyPlayoff = true; if (p != null) title *= p; }
+    else { anyRegular = true; wins += (p ?? 0) + (pMedian ?? 0); }
+    weeks.push({ week: wk.week, kind: wk.kind, p, pMedian, mu, opponents: opps.length });
+  }
+  const titleOdds = anyPlayoff ? title : null;
+  return { weeks, titleOdds, expectedWins: anyRegular ? wins : null, objective: anyRegular ? wins : titleOdds ?? 0 };
 }

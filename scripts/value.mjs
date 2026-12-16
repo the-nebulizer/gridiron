@@ -56,24 +56,24 @@ if (args.includes('--lineup')) {
   if (json) { console.log(JSON.stringify(t, null, 2)); process.exit(0); }
   const line = (v) => `this week ${sign(v.this_week)} · next 3 ${sign(v.next_3)} · rest of season ${sign(v.rest_of_season)} · playoffs ${sign(v.playoffs)}`;
   const wk = (v) => v.weeks.map((x) => `W${x.week} ${sign(x.delta)}`).join(', ');
-  const po = (side) => side.projection.playoff_weeks.map((x, i) => {
-    const m = side.matchup.playoff_weeks[i];
+  const po = (side) => side.forecast.playoff_weeks.map((x, i) => {
+    const m = side.sleeper.playoff_weeks[i];
     return `W${x.week} ${sign(x.delta)} / ${sign(m.delta)}${x.delta < 0 || m.delta < 0 ? ' WORSE' : ''}`;
   }).join(' · ');
   console.log(`Trade, my side`);
-  console.log(`  projection: ${line(t.me.projection)}`);
-  console.log(`    ${wk(t.me.projection)}`);
-  console.log(`  matchup:    ${line(t.me.matchup)}`);
-  console.log(`    ${wk(t.me.matchup)}`);
+  console.log(`  forecast:   ${line(t.me.forecast)}`);
+  console.log(`    ${wk(t.me.forecast)}`);
+  console.log(`  sleeper:    ${line(t.me.sleeper)}`);
+  console.log(`    ${wk(t.me.sleeper)}`);
   console.log(`  playoff weeks, one at a time (projection / matchup): ${po(t.me)}`);
   if (t.partner) {
     console.log(`Their side (${t.partner.owner})`);
-    console.log(`  projection: ${line(t.partner.projection)}`);
-    console.log(`  matchup:    ${line(t.partner.matchup)}`);
+    console.log(`  forecast:   ${line(t.partner.forecast)}`);
+    console.log(`  sleeper:    ${line(t.partner.sleeper)}`);
     console.log(`  playoff weeks (projection / matchup): ${po(t.partner)}`);
   }
   if (t.worse_playoff_weeks.length) {
-    console.log(`\n  NOT CERTAIN — worse in ${t.worse_playoff_weeks.map((x) => `W${x.week} on ${x.method === 'matchup' ? 'matchups' : 'projections'} (${x.delta})`).join(', ')}. The playoffs are single elimination: a week Ben has to play can't be traded away for later ones.`);
+    console.log(`\n  NOT CERTAIN — worse in ${t.worse_playoff_weeks.map((x) => `W${x.week} on ${x.method === 'sleeper' ? 'Sleeper projection' : 'forecast'} (${x.delta})`).join(', ')}. The playoffs are single elimination: a week Ben has to play can't be traded away for later ones.`);
   }
   console.log('\n  matchup = each player\'s scoring against what his past opponents allowed his position, applied to each week\'s opponent; the projection stands in where there is no history or he changed teams mid-season.');
 } else if (opt('--add') && opt('--drop')) {

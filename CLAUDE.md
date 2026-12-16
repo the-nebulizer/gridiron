@@ -86,7 +86,14 @@ node scripts/value.mjs                      # the drop order, with averages and 
 node scripts/value.mjs --add <id>           # every possible drop for that add, best first
 node scripts/value.mjs --trade --give <ids> --get <ids>   # both sides, projections and matchups, each playoff week
 node scripts/value.mjs --lineup             # best lineup by projection, each player's matchup beside it, and every slot where they disagree
+node scripts/forecast.mjs                   # the lineup to win this week, every swap, and title odds round by round
+node scripts/forecast.mjs --waivers         # every free agent that raises my odds, with its best drop
+node scripts/forecast.mjs --add <id>        # every way to make room for one player, judged on the season objective
+node scripts/forecast.mjs --trade --give <ids> --get <ids>   # what a deal does to my odds each week, and to the partner
+node scripts/forecast.mjs --block           # what each free agent would cost me in a rival's hands
 ```
+
+Since 2026-12-15 every sync stores the forecast (`snapshot.forecast`: expected points for every player, every remaining week), and every number above — drops, adds, blocking, trades, the card's checks — reads it through `weekPoints`; Sleeper's raw projection is the fallback when the forecast can't be built (the sync prints FORECAST UNAVAILABLE, and the report must say so). `forecast.mjs` judges every roster move on one objective: **expected wins over the remaining regular season while there is one, then the chance of winning every remaining playoff game** (title odds, opponents read off the bracket). It does not value insurance — a backup who only matters if a starter gets hurt scores nothing in it — so cover is still the report's call (`value.mjs` prints cover value).
 
 No routine describes a player's production, names a drop, or ranks a start from memory; it quotes these numbers, and says what the projection misses when it overrules them (`value_note`, which the card shows). The compiler refuses the patterns that shipped on 2026-10-13: a drop far worse than the best one, a swap that loses points now and later, a kicker bid the night before free agency reopens, and a trade that doesn't project better over the season and in every playoff week (a cost this week alone is a note on the card, not a refusal, when the deal is clearly better overall). Projections are a baseline, not truth: news still matters, and close numbers mean close calls — say so.
 
@@ -107,7 +114,7 @@ It scores each unrostered player against the other 11 lineups (any of them is a 
 
 Ben's standing rule: **no trade offer goes on the card unless it is certain he is better off making it than not.** A neutral deal, a depth piece, or a buy with acknowledged injury risk is a hold. See `.claude/skills/trade/SKILL.md`.
 
-**The playoffs are single elimination** (Ben, 2026-11-20: "I could get knocked out if I lose one game"). A playoff total hides the one week that matters: a trade that loses points in Week 15 and wins them back in Weeks 16–17 only pays off if Ben survives Week 15. So every trade and every add that changes a playoff-week lineup is checked **week by week through the playoffs, on projections and on matchup-adjusted estimates both**. `value.mjs --trade` prints exactly that, for the partner's side too. The compiler refuses a trade that is worse in any playoff week on either method. Seven teams make it, and only the top seed skips Week 15; the bye can't be clinched before the W11 trade deadline, so no week is exempt. Say whether the bye is clinched, in reach, or gone.
+**The playoffs are single elimination** (Ben, 2026-11-20: "I could get knocked out if I lose one game"). A playoff total hides the one week that matters: a trade that loses points in Week 15 and wins them back in Weeks 16–17 only pays off if Ben survives Week 15. So every trade and every add that changes a playoff-week lineup is checked **week by week through the playoffs, on the forecast and on Sleeper's raw projection both** (until 2026-12-15 the second method was the matchup-adjusted estimate; the backtest in `docs/MODEL.md` retired it). `value.mjs --trade` prints exactly that, for the partner's side too, and `forecast.mjs --trade` adds what the deal does to the title odds round by round. The compiler refuses a trade that is worse in any playoff week on either method. Seven teams make it, and only the top seed skips Week 15; the bye can't be clinched before the W11 trade deadline, so no week is exempt. Say whether the bye is clinched, in reach, or gone.
 
 ## Lineups: the most points, every week, nothing else
 

@@ -92,13 +92,25 @@ export function bestLineup(slotNames, players, pointsOf) {
   return { total, lineup };
 }
 
-// Points a player is expected to score in a given week, as the model sees it.
+// Points a player is expected to score in a given week, as the model sees it:
+// the forecast (docs/MODEL.md — Sleeper's projection corrected by the betting line
+// and usage, chosen by a two-season backtest) when the sync could build it, Sleeper's
+// raw projection otherwise. Every add, drop, trade and blocking number reads this.
 export function weekPoints(snapshot, player, week) {
   if (!player) return 0;
   if (player.bye_week === week) return 0;
   if (week === snapshot.week && CURRENT_WEEK_OUT.test(player.injury_status ?? '')) return 0;
-  const prod = snapshot.production?.[player.id];
-  return prod?.proj?.[week] ?? 0;
+  const f = snapshot.forecast?.weeks?.[week];
+  if (f) return f[player.id]?.[0] ?? 0;
+  return sleeperPoints(snapshot, player, week);
+}
+
+// Sleeper's own projection, untouched — the second opinion every trade is also read on.
+export function sleeperPoints(snapshot, player, week) {
+  if (!player) return 0;
+  if (player.bye_week === week) return 0;
+  if (week === snapshot.week && CURRENT_WEEK_OUT.test(player.injury_status ?? '')) return 0;
+  return snapshot.production?.[player.id]?.proj?.[week] ?? 0;
 }
 
 function myTeam(snapshot) {
@@ -192,13 +204,15 @@ export function matchupPoints(snapshot, player, week) {
   return m ? m.estimate : proj;
 }
 
-// A trade, scored both ways and from both sides. The playoffs are single
+// A trade, scored two ways — the forecast and Sleeper's raw projection — and from
+// both sides. (Until 2026-12-15 the second way was the matchup-adjusted estimate; the
+// backtest in docs/MODEL.md found it predicted worse than the plain projection.) The playoffs are single
 // elimination (Ben, 2026-11-20), so a deal is read week by week through them:
 // a playoff total can hide the one week that ends the season. The partner's
 // side is scored the same way, so the odds of acceptance come from their roster
 // rather than from mine.
 export function tradeValue(snapshot, { give = [], get = [] } = {}) {
-  const methods = { projection: weekPoints, matchup: matchupPoints };
+  const methods = { forecast: weekPoints, sleeper: sleeperPoints };
   const me = Object.fromEntries(Object.entries(methods).map(([k, f]) => [k, moveValue(snapshot, { add: get, drop: give }, { pointsOf: f })]));
   const partnerTeam = get.length
     ? snapshot.teams.find((t) => t.roster_id !== snapshot.my_roster_id

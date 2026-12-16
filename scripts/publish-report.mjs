@@ -46,7 +46,13 @@ for (const file of files) {
 }
 
 const plural = files.length > 1;
-const fileList = files.join(', ');
+// Projection snapshots the sync wrote (history/projections/) ride along with every
+// report, so the early-week-vs-Sunday accuracy record survives the container.
+try {
+  const logs = execFileSync('git', ['ls-files', '--others', '--exclude-standard', '--', 'history/projections'], { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
+  if (files.length) files.push(...logs);
+} catch {}
+const fileList = files.filter((f) => !f.startsWith('history/')).join(', ');
 
 const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const tryGit = (...a) => {

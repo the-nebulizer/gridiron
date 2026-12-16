@@ -51,7 +51,8 @@ export function gameContext(csvRows, season) {
   for (const r of csvRows.slice(1)) {
     if (r[ix.season] !== String(season) || r[ix.game_type] !== 'REG') continue;
     const w = +r[ix.week], home = T(r[ix.home_team]), away = T(r[ix.away_team]);
-    const spread = +r[ix.spread_line], total = +r[ix.total_line];
+    const num = (x) => (x === '' || x == null ? NaN : Number(x));
+    const spread = num(r[ix.spread_line]), total = num(r[ix.total_line]);
     if (!Number.isFinite(spread) || !Number.isFinite(total)) continue;
     const roof = r[ix.roof];
     const ctx = (isHome) => ({
@@ -66,18 +67,20 @@ export function gameContext(csvRows, season) {
 
 // rows: { season, w, id, name, pos, team, opp, played, act, proj, snap, att, tgt, rz, patt, itt, spread, gid, ... }
 // For the forecast week `played` and `act` are null.
-export async function loadModelRows({ root, season, week, scoring, prevSeason, prevScoring }) {
+// `forecastWeeks`: the weeks to forecast (default just `week`); finished weeks before `week` are history.
+export async function loadModelRows({ root, season, week, scoring, prevSeason, prevScoring, forecastWeeks = [week] }) {
   const dir = path.join(root, 'data', 'model');
   const games = await cached(path.join(dir, 'games.csv'), GAMES_URL, FRESH_MS, parseCsv);
   const rows = [];
   const plan = [];
-  if (prevSeason && prevScoring) plan.push({ s: prevSeason, scoring: prevScoring, last: 18, forecast: null });
-  plan.push({ s: season, scoring, last: week, forecast: week });
+  if (prevSeason && prevScoring) plan.push({ s: prevSeason, scoring: prevScoring, last: 18, forecast: new Set() });
+  plan.push({ s: season, scoring, last: Math.max(week, ...forecastWeeks), forecast: new Set(forecastWeeks) });
   for (const { s, scoring: sc, last, forecast } of plan) {
     const game = gameContext(games, s);
     for (let w = 1; w <= last; w++) {
-      const isForecast = w === forecast;
-      const age = isForecast || w >= last - 1 ? FRESH_MS : null;
+      const isForecast = forecast.has(w);
+      if (!isForecast && w >= week && s === season) continue;
+      const age = isForecast || (s === season && w >= week - 1) ? FRESH_MS : null;
       const proj = await cached(path.join(dir, String(s), `projections${w}.json`), `https://api.sleeper.app/projections/nfl/${s}/${w}?season_type=regular&${posQuery}`, age).catch(() => []);
       if (!proj.length && !isForecast) continue;
       const stats = isForecast ? [] : await cached(path.join(dir, String(s), `stats${w}.json`), `https://api.sleeper.app/stats/nfl/${s}/${w}?season_type=regular&${posQuery}`, age).catch(() => []);

@@ -690,7 +690,7 @@ export function pointsFindings(out, snapshot, index) {
     // can be clinched.
     const tv = tradeValue(snapshot, { give: out.give ?? [], get: out.get ?? [] });
     if (tv.worse_playoff_weeks.length) {
-      const weeks = tv.worse_playoff_weeks.map((x) => `Week ${x.week} on ${x.method === 'matchup' ? 'matchups' : 'projections'} (${x.delta})`).join(', ');
+      const weeks = tv.worse_playoff_weeks.map((x) => `Week ${x.week} on ${x.method === 'sleeper' ? "Sleeper's projection" : 'the forecast'} (${x.delta})`).join(', ');
       fails.push(`trade is worse in ${weeks} — the playoffs are single elimination, so a deal that loses points in a playoff week Ben has to play isn't certain, however good the total`);
     }
     // A cost this week no longer cancels a deal that is clearly better overall
@@ -698,11 +698,11 @@ export function pointsFindings(out, snapshot, index) {
     // fail if it's clearly better overall. Leave a note"). Clearly better means
     // ahead over the rest of the season on both methods and in every playoff
     // week. The cost is said out loud on the card instead.
-    const costNow = Math.min(value.this_week, tv.me.matchup.this_week);
-    if (costNow < 0 && !fails.length && tv.me.matchup.rest_of_season > 0) {
-      notes.push(`${costNow} this week (${value.this_week} on projections, ${tv.me.matchup.this_week} on matchups), but ahead over the season and in every playoff week`);
+    const costNow = Math.min(value.this_week, tv.me.sleeper.this_week);
+    if (costNow < 0 && !fails.length && tv.me.sleeper.rest_of_season > 0) {
+      notes.push(`${costNow} this week (${value.this_week} on the forecast, ${tv.me.sleeper.this_week} on Sleeper's projection), but ahead over the season and in every playoff week`);
     } else if (costNow < 0 && !fails.length) {
-      fails.push(`trade costs ${costNow} this week and isn't ahead over the season on matchups (${tv.me.matchup.rest_of_season}) — not clearly better overall`);
+      fails.push(`trade costs ${costNow} this week and isn't ahead over the season on Sleeper's projection (${tv.me.sleeper.rest_of_season}) — not clearly better overall`);
     }
   } else if (out.kind === 'drop') {
     value = moveValue(snapshot, { drop: [out.player] });

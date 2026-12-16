@@ -479,6 +479,39 @@ try {
 } catch {
   snapshot.rules_drift = null; // no baseline yet — node scripts/new-season.mjs --season <year> --write creates one
 }
+// The playoff bracket (who can meet whom), read by the forecast's title odds.
+snapshot.playoff_bracket = bracket?.length ? bracket : null;
+
+// The forecast (docs/MODEL.md): every player's expected points for every remaining
+// week, on the model that sets the lineup. value-core's weekPoints reads it, so the
+// card's checks, waiver math, blocking and trades all use the same numbers. If it
+// can't be built (a data source down), everything falls back to Sleeper's projection
+// and the sync says so — loudly, because the reports should say it too.
+try {
+  const { prepare, forecastTable } = await import('./forecast-run.mjs');
+  const ctx = await prepare({ root, snapshot, config });
+  snapshot.forecast = { generated_at: new Date().toISOString(), week, weeks: forecastTable(ctx) };
+} catch (e) {
+  snapshot.forecast = null;
+  console.error(`FORECAST UNAVAILABLE (${e.message}) — numbers fall back to Sleeper's raw projection.`);
+}
+
+// Projection log: Sleeper's projections as they stood at this sync, so the gap between
+// an early-week and a Sunday projection can be measured later (docs/MODEL.md, "Timing").
+// Written under history/, which publish-report.mjs commits with the next report.
+try {
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const log = { fetched_at: snapshot.fetched_at, week, weeks: {} };
+  for (const w of [week, week + 1, week + 2]) {
+    log.weeks[w] = {};
+    for (const [id, p] of Object.entries(production)) if (p.proj?.[w] > 0) log.weeks[w][id] = p.proj[w];
+  }
+  const dir = path.join(root, 'history', 'projections', String(state.season), `w${week}`);
+  await mkdir(dir, { recursive: true });
+  await writeFile(path.join(dir, `${stamp}.json`), JSON.stringify(log));
+} catch (e) {
+  console.error(`projection log not written: ${e.message}`);
+}
 await writeFile(path.join(dataDir, 'league', 'snapshot.json'), JSON.stringify(snapshot, null, 2));
 
 // Human-readable summary
