@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-16T21:52:43.377Z",
+  "compiled_at": "2026-12-16T21:52:53.631Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -39,10 +39,10 @@
     "lineup": {
       "report": "2026-12-16-lineup.md",
       "week": 15,
-      "verdict": "Bucky Irving announced his retirement this morning, so he scores nothing. Move Jaylen Warren to running back and start Tyler Allgeier at FLEX (Ben's pick in a coin flip with Douglas, who is Questionable). No free agent beats either this week. Keep Irving on the bench for now — Tampa Bay keeps his rights, and he could return.",
+      "verdict": "Lineup is set. Bucky Irving announced his retirement this morning, so Jaylen Warren moved to running back and Tyler Allgeier starts at FLEX (Ben's pick in a coin flip with Douglas, who is Questionable). No free agent beats either this week. Irving stays on the bench for now — Tampa Bay keeps his rights, and he could return.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-16T21:52:43.205Z"
+      "written_at": "2026-12-16T21:52:51.863Z"
     },
     "trades": {
       "report": "2026-12-15-trades.md",
@@ -61,49 +61,5 @@
       "written_at": "2026-12-15T19:20:07.000Z"
     }
   },
-  "actions": [
-    {
-      "id": "lineup:start:8228",
-      "source": "lineup",
-      "report": "2026-12-16-lineup.md",
-      "kind": "start",
-      "week": 15,
-      "state": "done",
-      "player": "8228",
-      "name": "Jaylen Warren",
-      "pos": "RB",
-      "team": "PIT",
-      "slot": "RB",
-      "for": "11584",
-      "for_name": "Bucky Irving",
-      "consumes": [],
-      "urgency": "before_kickoff",
-      "why": "Irving retired (announced Dec 16) and scores nothing; Warren moves from FLEX into his running back spot."
-    },
-    {
-      "id": "lineup:start:8132",
-      "source": "lineup",
-      "report": "2026-12-16-lineup.md",
-      "kind": "start",
-      "week": 15,
-      "after": "lineup:start:8228",
-      "player": "8132",
-      "name": "Tyler Allgeier",
-      "pos": "RB",
-      "team": "ARI",
-      "slot": "FLEX",
-      "for": "8228",
-      "for_name": "Jaylen Warren",
-      "consumes": [
-        "8228",
-        "8132"
-      ],
-      "urgency": "before_kickoff",
-      "why": "Allgeier (about 7.3) and Douglas (7.5, Questionable) are a coin flip for FLEX; Allgeier carries no injury tag, so he removes the Friday risk.",
-      "case": {
-        "starts": "Tyler Allgeier in at FLEX, Jaylen Warren to the bench",
-        "need": "Jaylen Warren: healthy, PIT bye W9"
-      }
-    }
-  ]
+  "actions": []
 }
