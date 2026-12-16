@@ -99,6 +99,27 @@ Even calibrated, a single fantasy game is close to a coin flip unless the gap is
 - **Weather** — wind and temperature are missing for most games in the line data.
 - **Other projection sources** — averaging several usually helps; no history available.
 
+## Backtest of everything in use (2026-12-16)
+
+`research/2026-12-16-active-models/run.mjs` runs the shipped code — not the research copy —
+walk-forward over 2025 weeks 5–17 and 2026 weeks 5–14, and 240 real games in this league.
+Full output: `research/2026-12-16-active-models/results.txt`.
+
+| Model in use | Result |
+|---|---|
+| Expected points | Beats Sleeper's projection on error at QB, RB, WR, K; close calls right 56.3% vs 54.9% at QB, 57.1% vs 56.5% at RB, level at WR, TE, K, DEF |
+| Ranges | 47% of scores land in the middle-half range (target 50), 82% in the middle 80% (target 80) — honest |
+| Lineup to win | +0.25 points a game over Sleeper's projection (noise level, se 0.29); **+2.55 a game over what managers actually started** (se 0.56) |
+| Win probability | Calibrated: games it called 35% were won 38%, 50% → 52%, 65% → 68%. Brier 0.238 against a coin flip's 0.250 |
+| Free-agent pickups | Chosen on the forecast alone: predicted +2.34, gained +1.15 (helped 56%). Chosen on Sleeper alone: +1.52. **Chosen on the average of the two: +1.73, helped 63%** — now the rule for scoring a free agent (`_candidate` in `forecast-run.mjs`) |
+| Blocking | The pickup a rival's model says helps them most gains them about half what it predicts on average; above 4 predicted points it is about right (+4.8) |
+| Trades | Three completed trades this season — too few to test. The trade check uses the week-by-week numbers above |
+
+Two rules follow. **A predicted gain from a pickup is optimistic**: across all adds it came in
+at half to three-quarters of the prediction, because the best of many noisy estimates is the
+luckiest one; quote it that way. And **the lineup keeps the forecast alone** — the blend added
+nothing there (−0.07 a game against Sleeper's projection).
+
 ## Projection log
 
 Every sync writes Sleeper's projections for this week and the next two to

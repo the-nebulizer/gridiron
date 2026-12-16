@@ -26,6 +26,11 @@ export async function prepare({ root, snapshot, config }) {
     const fp = forecastPlayer(model, byWeek.get(w)?.get(p.id), { id: p.id, name: p.name, position: p.position });
     if (w === week && CURRENT_WEEK_OUT.test(p.injury_status ?? '')) { fp.mu = 0; fp.sd = 0.01; fp.out = p.injury_status; }
     fp.injury = p.injury_status ?? null;
+    // A free agent being considered is scored on the average of the forecast and Sleeper's
+    // projection. Picking the best of a hundred noisy estimates flatters the winner; the
+    // 2026-12-16 backtest (research/2026-12-16-active-models) found adds chosen this way
+    // gained +1.73 a week against +1.15 for the forecast alone (docs/MODEL.md).
+    if (p._candidate && fp.mu > 0) { fp.mu = (fp.mu + fp.proj) / 2; fp.sd = model.sdOf(fp.position, fp.mu); }
     return fp;
   };
 
@@ -147,8 +152,9 @@ const benchRoom = (snapshot, mine) => {
 // Every way to make room for `add` (each possible drop, or none if a spot is open), ranked
 // by what it does to the objective. Δ values are in the objective's units (expected wins in
 // the regular season; title odds in the playoffs), plus this week's win probability.
-export function addOptions(ctx, add, { drops = null } = {}) {
+export function addOptions(ctx, addPlayer, { drops = null } = {}) {
   const { snapshot } = ctx;
+  const add = { ...addPlayer, _candidate: true };
   const rosters = currentRosters(snapshot);
   const me = snapshot.my_roster_id;
   const mine = rosters.get(me);
@@ -185,8 +191,9 @@ export function tradeOptions(ctx, give, get) {
 
 // Blocking: what it costs me if a rival who could stand between me and the title picks up
 // this free agent (with their own best drop). Only rivals I could still face are checked.
-export function blockValue(ctx, add) {
+export function blockValue(ctx, addPlayer) {
   const { snapshot } = ctx;
+  const add = { ...addPlayer, _candidate: true };
   const rosters = currentRosters(snapshot);
   const base = outlookFor(ctx, rosters);
   const plan = seasonPlan(ctx, rosters);

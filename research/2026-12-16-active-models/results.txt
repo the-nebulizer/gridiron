@@ -1,0 +1,56 @@
+Backtest of the models in use — shipped code, walk-forward. 2025 weeks 5–17 and 2026 weeks 5–14 for players; real games in this league, weeks 5–14 of 2025 and 5–14 of 2026.
+
+A. EXPECTED POINTS — forecast vs Sleeper projection
+   position   n     MAE forecast / Sleeper / blend     close calls right: forecast / Sleeper / blend (pairs)
+   QB         670   6.73 / 6.84 / 6.77         56.3% / 54.9% / 55.7% (4470)
+   RB        1089   5.40 / 5.48 / 5.43         57.1% / 56.5% / 56.8% (9342)
+   WR        1487   4.95 / 5.05 / 4.99         57.5% / 57.6% / 57.6% (23602)
+   TE         730   4.36 / 4.34 / 4.34         58.1% / 57.5% / 57.7% (7345)
+   K          663   3.77 / 3.78 / 3.77         53.3% / 53.2% / 53.2% (8477)
+   DEF        637   4.52 / 4.47 / 4.49         58.3% / 57.9% / 58.2% (7205)
+
+B. RANGES — share of actual scores inside the forecast's range: middle half 47% (target 50), middle 80% 82% (target 80)
+
+C. LINEUPS — 240 real team-games; what each way of setting the lineup actually scored
+   forecast (lineup to win, shipped)    122.29 pts/game   won 126/240 (52.5%)
+   forecast, most expected points       122.26 pts/game   won 126/240 (52.5%)
+   Sleeper projection                   122.04 pts/game   won 130/240 (54.2%)
+   blend of forecast and Sleeper        121.97 pts/game   won 126/240 (52.5%)
+   what the manager started             119.74 pts/game   won 120/240 (50.0%)
+   perfect hindsight                    133.64 pts/game   won 167/240 (69.6%)
+   forecast minus Sleeper projection: 0.25 pts/game (se 0.29)
+   blend minus Sleeper projection:    -0.07 pts/game (se 0.22)
+   forecast minus manager:            2.55 pts/game (se 0.56)
+
+D. WIN PROBABILITY — calibration of the shipped number
+   spread x1: Brier 0.2437  log-loss 0.6797   (a coin flip scores 0.2500 / 0.6931)
+   spread x1.6 (shipped): Brier 0.2383  log-loss 0.6686   (a coin flip scores 0.2500 / 0.6931)
+   spread x2: Brier 0.2384  log-loss 0.6690   (a coin flip scores 0.2500 / 0.6931)
+   said 20–40%: 56 games, average said 35%, won 38%
+   said 40–60%: 128 games, average said 50%, won 52%
+   said 60–80%: 56 games, average said 65%, won 68%
+
+E. FREE-AGENT PICKUPS — the best add each team could have made each week (any free agent, best drop), this week's points
+   chosen by forecast  188 adds: predicted +2.34, actually +1.15 (se 0.60), helped in 56%, hurt in 40%
+      when predicted ≥ 1: 148 adds, actually +1.33 (se 0.67)
+      when predicted ≥ 3: 43 adds, actually +2.15 (se 1.24)
+      when predicted ≥ 5: 16 adds, actually +5.21 (se 1.95)
+   chosen by sleeper   165 adds: predicted +2.20, actually +1.52 (se 0.62), helped in 60%, hurt in 37%
+      when predicted ≥ 1: 124 adds, actually +1.64 (se 0.75)
+      when predicted ≥ 3: 35 adds, actually +4.56 (se 1.44)
+      when predicted ≥ 5: 12 adds, actually +11.16 (se 1.58)
+   chosen by blend     172 adds: predicted +2.25, actually +1.73 (se 0.61), helped in 63%, hurt in 34%
+      when predicted ≥ 1: 133 adds, actually +2.21 (se 0.71)
+      when predicted ≥ 3: 34 adds, actually +4.07 (se 1.24)
+      when predicted ≥ 5: 13 adds, actually +10.00 (se 1.60)
+   chosen by agree     177 adds: predicted +2.41, actually +1.15 (se 0.61), helped in 56%, hurt in 40%
+      when predicted ≥ 1: 143 adds, actually +1.44 (se 0.68)
+      when predicted ≥ 3: 43 adds, actually +2.15 (se 1.24)
+      when predicted ≥ 5: 16 adds, actually +5.21 (se 1.95)
+
+F. BLOCKING — the free agent that would most help this week's opponent, predicted vs actual gain to them
+   188 cases: predicted +2.34, actually +1.15 (se 0.60)
+      when predicted ≥ 2: 86 cases, actually +2.64 (se 0.82)
+      when predicted ≥ 4: 25 cases, actually +4.79 (se 1.48)
+
+G. TRADES — not backtestable: three completed trades this season is too few to measure anything. The trade check uses the same week-by-week numbers tested in A–C.
