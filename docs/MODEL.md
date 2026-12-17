@@ -43,7 +43,7 @@ rival's best drop assumed).
 
 What it does **not** value, so the report must: **insurance** (a backup who only plays if a
 starter is hurt scores nothing in a forecast that assumes everyone plays — `value.mjs` still
-prints cover value); **keeper value** past this season; the partner's willingness in a trade
+prints cover value); the partner's willingness in a trade
 (their side is shown as expected points by week, not as their odds). Rival lineups are assumed
 to be their best by the same model. Moves worth under about half a point of title odds are
 noise.

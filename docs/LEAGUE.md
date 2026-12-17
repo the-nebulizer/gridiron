@@ -14,7 +14,7 @@ All values verified against the Sleeper API on 2026-08-31 (`GET /v1/league/13530
 | Weekly opponent | H2H **plus the league median** (`league_average_match=1`) — two results a week, so floor counts twice |
 | Waivers | FAAB, $100 budget, min bid $0, 2-day clear, processes **Wednesday** |
 | Trades | Deadline **Week 11**; review 0 days (accepted offers process at once); 6 votes to veto; **draft picks cannot be traded** (`pick_trading=0`) |
-| Keepers | **1** (`max_keepers=1`) — young players hold value past this season |
+| Keepers | **None in practice** — Sleeper shows `max_keepers=1`, but the league is redraft and no keeper was taken in the 2025 or 2026 draft. No value past this season. |
 | Playoffs | 7 teams, Weeks 15–17 |
 
 Every value above is in the snapshot under `league`, re-read from the API on each sync. Quote the snapshot, not this table.
