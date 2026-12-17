@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-17T03:42:12.046Z",
+  "compiled_at": "2026-12-17T12:06:58.719Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -39,10 +39,10 @@
     "lineup": {
       "report": "2026-12-17-lineup.md",
       "week": 15,
-      "verdict": "Lineup is set as you have it in Sleeper — Tyler Allgeier is in at FLEX over Caleb Douglas, and a fresh forecast run still calls that matchup a true coin flip, trivially favoring Douglas by a margin well inside the noise band.",
+      "verdict": "Hold. Your Sleeper lineup is already the right one — nothing in today's sync, forecast, or injury research moves a slot.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-17T02:16:44.000Z"
+      "written_at": "2026-12-17T12:06:53.331Z"
     },
     "trades": {
       "report": "2026-12-17-trades.md",
