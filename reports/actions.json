@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-17T03:42:10.413Z",
+  "compiled_at": "2026-12-17T03:42:12.046Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -29,36 +29,36 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-12-16-waivers.md",
+      "report": "2026-12-17-waivers.md",
       "week": 15,
-      "verdict": "Hold. Nothing on the wire beats your roster, and the Cleveland running back chatter (Raheim Sanders, Dylan Sampson) isn't worth a bid yet — Judkins is Questionable, not ruled out.",
+      "verdict": "Hold. Nothing on the wire beats your roster, and the Cleveland backfield chatter (Raheim Sanders, Dylan Sampson) still isn't worth a bid — Judkins is Questionable, not ruled out.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-16T22:16:52.000Z"
+      "written_at": "2026-12-17T02:16:44.000Z"
     },
     "lineup": {
-      "report": "2026-12-16-lineup.md",
+      "report": "2026-12-17-lineup.md",
       "week": 15,
-      "verdict": "Lineup is set as you have it in Sleeper, with Tyler Allgeier at FLEX over Caleb Douglas. The forecast calls that slot a true coin flip (7.3 to 7.5), and Allgeier is the one without an injury tag.",
+      "verdict": "Lineup is set as you have it in Sleeper — Tyler Allgeier is in at FLEX over Caleb Douglas, and a fresh forecast run still calls that matchup a true coin flip, trivially favoring Douglas by a margin well inside the noise band.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-17T03:42:10.279Z"
+      "written_at": "2026-12-17T02:16:44.000Z"
     },
     "trades": {
-      "report": "2026-12-16-trades.md",
+      "report": "2026-12-17-trades.md",
       "week": 15,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-16T22:16:52.000Z"
+      "written_at": "2026-12-17T02:16:44.000Z"
     },
     "inactives": {
-      "report": "2026-12-16-inactives.md",
+      "report": "2026-12-17-inactives.md",
       "week": 15,
-      "verdict": "No NFL games are underway or imminent today — it's Wednesday, and Week 15's first kickoff isn't until tomorrow night. Nothing to check yet.",
+      "verdict": "No games involving your roster are underway or imminent right now — your players' Week 15 slate starts Sunday. Nothing to check yet.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-16T22:16:52.000Z"
+      "written_at": "2026-12-17T02:16:44.000Z"
     }
   },
   "actions": []
