@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-17T12:06:58.719Z",
+  "compiled_at": "2026-12-18T17:12:53.618Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -29,36 +29,36 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-12-17-waivers.md",
+      "report": "2026-12-18-waivers.md",
       "week": 15,
-      "verdict": "Hold. Nothing on the wire beats your roster, and the Cleveland backfield chatter (Raheim Sanders, Dylan Sampson) still isn't worth a bid — Judkins is Questionable, not ruled out.",
+      "verdict": "Hold. Every other Tampa Bay back is already rostered by someone else — there's no handcuff to claim, and nothing else on the wire beats your roster.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-17T02:16:44.000Z"
+      "written_at": "2026-12-18T17:12:37.118Z"
     },
     "lineup": {
-      "report": "2026-12-17-lineup.md",
+      "report": "2026-12-18-lineup.md",
       "week": 15,
-      "verdict": "Hold. Your Sleeper lineup is already the right one — nothing in today's sync, forecast, or injury research moves a slot.",
+      "verdict": "Hold. Bucky Irving going Out doesn't touch your lineup — he was already on the bench behind three healthy backs.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-17T12:06:53.331Z"
+      "written_at": "2026-12-18T17:12:16.578Z"
     },
     "trades": {
-      "report": "2026-12-17-trades.md",
+      "report": "2026-12-18-trades.md",
       "week": 15,
-      "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
+      "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season, so Irving's Out tag changes nothing here.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-17T02:16:44.000Z"
+      "written_at": "2026-12-18T17:12:42.974Z"
     },
     "inactives": {
-      "report": "2026-12-17-inactives.md",
+      "report": "2026-12-18-inactives.md",
       "week": 15,
-      "verdict": "No games involving your roster are underway or imminent right now — your players' Week 15 slate starts Sunday. Nothing to check yet.",
+      "verdict": "No games involving your roster are underway or imminent right now — your Week 15 slate starts Sunday. Bucky Irving's Out tag is already reflected tonight; nothing else to check yet.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-17T02:16:44.000Z"
+      "written_at": "2026-12-18T17:12:47.614Z"
     }
   },
   "actions": []
