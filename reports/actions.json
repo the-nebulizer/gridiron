@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-20T15:14:18.466Z",
+  "compiled_at": "2026-12-21T12:01:58.290Z",
   "season": "2026",
   "week": 15,
   "games_have_started": true,
@@ -45,12 +45,12 @@
       "written_at": "2026-12-18T17:13:28.000Z"
     },
     "trades": {
-      "report": "2026-12-18-trades.md",
+      "report": "2026-12-21-trades.md",
       "week": 15,
-      "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season, so Irving's Out tag changes nothing here.",
+      "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-18T17:13:28.000Z"
+      "written_at": "2026-12-21T12:01:51.540Z"
     },
     "inactives": {
       "report": "2026-12-20-inactives.md",
@@ -58,7 +58,7 @@
       "verdict": "Hold — nothing on your roster is Out, Doubtful, or in doubt; no pivot to make.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-20T15:14:12.162Z"
+      "written_at": "2026-12-20T15:14:23.000Z"
     }
   },
   "actions": []
