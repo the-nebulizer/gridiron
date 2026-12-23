@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-23T12:14:31.009Z",
+  "compiled_at": "2026-12-23T14:53:06.443Z",
   "season": "2026",
   "week": 16,
   "games_have_started": true,
@@ -34,15 +34,15 @@
       "verdict": "Hold. Nothing on the wire beats what's already on the bench; no bid this week.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-23T12:14:03.242Z"
+      "written_at": "2026-12-23T12:14:48.000Z"
     },
     "lineup": {
       "report": "2026-12-23-lineup.md",
       "week": 16,
-      "verdict": "Start Bucky Irving over Tyler Allgeier at FLEX, and Jared Goff over Anthony Richardson at SUPER_FLEX.",
+      "verdict": "Start Jared Goff over Anthony Richardson at SUPER_FLEX and Caleb Douglas over Stefon Diggs at receiver. Keep Tyler Allgeier at FLEX: Bucky Irving is listed Questionable but the latest reporting calls Week 16 a long shot, so he goes in only if he's active Sunday. About a 66% chance to beat JackRAndrew.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-23T12:13:47.362Z"
+      "written_at": "2026-12-23T14:53:06.338Z"
     },
     "trades": {
       "report": "2026-12-23-trades.md",
@@ -50,7 +50,7 @@
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-23T12:14:19.950Z"
+      "written_at": "2026-12-23T12:14:48.000Z"
     },
     "inactives": {
       "report": "2026-12-23-inactives.md",
@@ -58,35 +58,10 @@
       "verdict": "Not actionable today — no NFL games are imminent or underway; the first Week 16 game (Thursday) hasn't kicked off.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-23T12:14:25.014Z"
+      "written_at": "2026-12-23T12:14:48.000Z"
     }
   },
   "actions": [
-    {
-      "id": "lineup:start:11584",
-      "source": "lineup",
-      "report": "2026-12-23-lineup.md",
-      "kind": "start",
-      "week": 16,
-      "player": "11584",
-      "name": "Bucky Irving",
-      "pos": "RB",
-      "team": "TB",
-      "slot": "FLEX",
-      "for": "8132",
-      "for_name": "Tyler Allgeier",
-      "consumes": [
-        "8132",
-        "11584"
-      ],
-      "urgency": "before_kickoff",
-      "deadline_label": "before Sunday's kickoff",
-      "why": "Irving eased to Questionable from Out; forecast has him clear of Allgeier (15 vs 8.5 pts, -4.4 win% if reversed) in a plus matchup at Atlanta.",
-      "case": {
-        "starts": "Bucky Irving in at FLEX, Tyler Allgeier to the bench",
-        "need": "Tyler Allgeier: healthy, ARI bye W14"
-      }
-    },
     {
       "id": "lineup:start:3163",
       "source": "lineup",
@@ -105,11 +80,36 @@
         "3163"
       ],
       "urgency": "before_kickoff",
-      "deadline_label": "before Monday night's kickoff",
-      "why": "Goff projects clear of Richardson (22.1 vs 19.8, -1.6 win% if reversed); neither carries an injury tag, so this is a matchup call, not injury news.",
+      "deadline_label": "before Saturday's Colts game",
+      "why": "Goff (22.1, home to the Giants, Detroit expected around 28) projects clear of Richardson (19.8 vs Cincinnati), about 1.6 points of win chance. Richardson locks Saturday.",
       "case": {
         "starts": "Jared Goff in at SUPERFLEX, Anthony Richardson Sr. to the bench",
         "need": "Anthony Richardson Sr.: healthy, IND bye W13"
+      }
+    },
+    {
+      "id": "lineup:start:13296",
+      "source": "lineup",
+      "report": "2026-12-23-lineup.md",
+      "kind": "start",
+      "week": 16,
+      "player": "13296",
+      "name": "Caleb Douglas",
+      "pos": "WR",
+      "team": "MIA",
+      "slot": "WR",
+      "for": "2449",
+      "for_name": "Stefon Diggs",
+      "consumes": [
+        "2449",
+        "13296"
+      ],
+      "urgency": "before_kickoff",
+      "deadline_label": "before Saturday's Washington game",
+      "why": "A coin flip on the numbers (9.0 to 8.4), and Diggs is Questionable for a Saturday game while Douglas plays Sunday with no tag; Washington is expected to score only about 17.75.",
+      "case": {
+        "starts": "Caleb Douglas in at WR, Stefon Diggs to the bench",
+        "need": "Stefon Diggs: Questionable, WAS bye W7"
       }
     }
   ]
