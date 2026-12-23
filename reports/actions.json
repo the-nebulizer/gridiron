@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-23T14:53:06.443Z",
+  "compiled_at": "2026-12-23T15:11:53.573Z",
   "season": "2026",
   "week": 16,
   "games_have_started": true,
@@ -9,19 +9,19 @@
       "8228",
       "12527",
       "12526",
-      "2449",
+      "13296",
       "11604",
       "8132",
-      "9229",
+      "3163",
       "11792",
-      "DEN"
+      "LV"
     ],
     "bench": [
       "11584",
-      "13296",
-      "3163",
+      "2449",
       "4993",
-      "LV"
+      "9229",
+      "DEN"
     ],
     "reserve": [
       "4881"
@@ -42,7 +42,7 @@
       "verdict": "Start Jared Goff over Anthony Richardson at SUPER_FLEX and Caleb Douglas over Stefon Diggs at receiver. Keep Tyler Allgeier at FLEX: Bucky Irving is listed Questionable but the latest reporting calls Week 16 a long shot, so he goes in only if he's active Sunday. About a 66% chance to beat JackRAndrew.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-23T14:53:06.338Z"
+      "written_at": "2026-12-23T14:53:06.000Z"
     },
     "trades": {
       "report": "2026-12-23-trades.md",
@@ -68,6 +68,7 @@
       "report": "2026-12-23-lineup.md",
       "kind": "start",
       "week": 16,
+      "state": "done",
       "player": "3163",
       "name": "Jared Goff",
       "pos": "QB",
@@ -75,17 +76,10 @@
       "slot": "SUPER_FLEX",
       "for": "9229",
       "for_name": "Anthony Richardson Sr.",
-      "consumes": [
-        "9229",
-        "3163"
-      ],
+      "consumes": [],
       "urgency": "before_kickoff",
       "deadline_label": "before Saturday's Colts game",
-      "why": "Goff (22.1, home to the Giants, Detroit expected around 28) projects clear of Richardson (19.8 vs Cincinnati), about 1.6 points of win chance. Richardson locks Saturday.",
-      "case": {
-        "starts": "Jared Goff in at SUPERFLEX, Anthony Richardson Sr. to the bench",
-        "need": "Anthony Richardson Sr.: healthy, IND bye W13"
-      }
+      "why": "Goff (22.1, home to the Giants, Detroit expected around 28) projects clear of Richardson (19.8 vs Cincinnati), about 1.6 points of win chance. Richardson locks Saturday."
     },
     {
       "id": "lineup:start:13296",
@@ -93,6 +87,7 @@
       "report": "2026-12-23-lineup.md",
       "kind": "start",
       "week": 16,
+      "state": "done",
       "player": "13296",
       "name": "Caleb Douglas",
       "pos": "WR",
@@ -100,17 +95,10 @@
       "slot": "WR",
       "for": "2449",
       "for_name": "Stefon Diggs",
-      "consumes": [
-        "2449",
-        "13296"
-      ],
+      "consumes": [],
       "urgency": "before_kickoff",
       "deadline_label": "before Saturday's Washington game",
-      "why": "A coin flip on the numbers (9.0 to 8.4), and Diggs is Questionable for a Saturday game while Douglas plays Sunday with no tag; Washington is expected to score only about 17.75.",
-      "case": {
-        "starts": "Caleb Douglas in at WR, Stefon Diggs to the bench",
-        "need": "Stefon Diggs: Questionable, WAS bye W7"
-      }
+      "why": "A coin flip on the numbers (9.0 to 8.4), and Diggs is Questionable for a Saturday game while Douglas plays Sunday with no tag; Washington is expected to score only about 17.75."
     }
   ]
 }
