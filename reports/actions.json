@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-23T15:11:53.573Z",
+  "compiled_at": "2026-12-23T18:12:51.781Z",
   "season": "2026",
   "week": 16,
   "games_have_started": true,
@@ -34,15 +34,15 @@
       "verdict": "Hold. Nothing on the wire beats what's already on the bench; no bid this week.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-23T12:14:48.000Z"
+      "written_at": "2026-12-23T18:11:51.252Z"
     },
     "lineup": {
       "report": "2026-12-23-lineup.md",
       "week": 16,
-      "verdict": "Start Jared Goff over Anthony Richardson at SUPER_FLEX and Caleb Douglas over Stefon Diggs at receiver. Keep Tyler Allgeier at FLEX: Bucky Irving is listed Questionable but the latest reporting calls Week 16 a long shot, so he goes in only if he's active Sunday. About a 66% chance to beat JackRAndrew.",
+      "verdict": "Hold. Your lineup already matches the model's best lineup — Goff is in at SUPER_FLEX and Douglas at receiver from this morning's swap. Keep Tyler Allgeier at FLEX: Bucky Irving is now Doubtful, confirming this morning's read that he's a long shot for Sunday. About a 65% chance to beat JackRAndrew.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-23T14:53:06.000Z"
+      "written_at": "2026-12-23T18:12:46.308Z"
     },
     "trades": {
       "report": "2026-12-23-trades.md",
@@ -50,7 +50,7 @@
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-23T12:14:48.000Z"
+      "written_at": "2026-12-23T18:12:05.836Z"
     },
     "inactives": {
       "report": "2026-12-23-inactives.md",
@@ -58,47 +58,8 @@
       "verdict": "Not actionable today — no NFL games are imminent or underway; the first Week 16 game (Thursday) hasn't kicked off.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-23T12:14:48.000Z"
+      "written_at": "2026-12-23T18:12:10.148Z"
     }
   },
-  "actions": [
-    {
-      "id": "lineup:start:3163",
-      "source": "lineup",
-      "report": "2026-12-23-lineup.md",
-      "kind": "start",
-      "week": 16,
-      "state": "done",
-      "player": "3163",
-      "name": "Jared Goff",
-      "pos": "QB",
-      "team": "DET",
-      "slot": "SUPER_FLEX",
-      "for": "9229",
-      "for_name": "Anthony Richardson Sr.",
-      "consumes": [],
-      "urgency": "before_kickoff",
-      "deadline_label": "before Saturday's Colts game",
-      "why": "Goff (22.1, home to the Giants, Detroit expected around 28) projects clear of Richardson (19.8 vs Cincinnati), about 1.6 points of win chance. Richardson locks Saturday."
-    },
-    {
-      "id": "lineup:start:13296",
-      "source": "lineup",
-      "report": "2026-12-23-lineup.md",
-      "kind": "start",
-      "week": 16,
-      "state": "done",
-      "player": "13296",
-      "name": "Caleb Douglas",
-      "pos": "WR",
-      "team": "MIA",
-      "slot": "WR",
-      "for": "2449",
-      "for_name": "Stefon Diggs",
-      "consumes": [],
-      "urgency": "before_kickoff",
-      "deadline_label": "before Saturday's Washington game",
-      "why": "A coin flip on the numbers (9.0 to 8.4), and Diggs is Questionable for a Saturday game while Douglas plays Sunday with no tag; Washington is expected to score only about 17.75."
-    }
-  ]
+  "actions": []
 }
