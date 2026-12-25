@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-24T12:07:44.296Z",
+  "compiled_at": "2026-12-25T21:13:37.939Z",
   "season": "2026",
   "week": 16,
   "games_have_started": true,
@@ -29,36 +29,36 @@
   },
   "sources": {
     "waivers": {
-      "report": "2026-12-23-waivers.md",
+      "report": "2026-12-25-waivers.md",
       "week": 16,
       "verdict": "Hold. Nothing on the wire beats what's already on the bench; no bid this week.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-23T18:13:14.000Z"
+      "written_at": "2026-12-25T21:13:18.007Z"
     },
     "lineup": {
-      "report": "2026-12-24-lineup.md",
+      "report": "2026-12-25-lineup.md",
       "week": 16,
-      "verdict": "Hold. Your current lineup already is the model's best lineup — nothing to swap before Saturday's first kickoff. About a 66% chance to beat JackRAndrew.",
+      "verdict": "Hold. Your current lineup is still the model's best lineup — nothing to swap before Saturday's first kickoff. About a 70% chance to beat JackRAndrew.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-24T12:07:39.659Z"
+      "written_at": "2026-12-25T21:13:03.699Z"
     },
     "trades": {
-      "report": "2026-12-23-trades.md",
+      "report": "2026-12-25-trades.md",
       "week": 16,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-23T18:13:14.000Z"
+      "written_at": "2026-12-25T21:13:24.603Z"
     },
     "inactives": {
-      "report": "2026-12-23-inactives.md",
+      "report": "2026-12-25-inactives.md",
       "week": 16,
-      "verdict": "Not actionable today — no NFL games are imminent or underway; the first Week 16 game (Thursday) hasn't kicked off.",
+      "verdict": "Nothing actionable today — none of my rostered players are in today's Christmas Day games; my own week starts Saturday.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-23T18:13:14.000Z"
+      "written_at": "2026-12-25T21:13:33.303Z"
     }
   },
   "actions": []
