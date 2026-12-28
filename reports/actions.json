@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-27T15:12:10.708Z",
+  "compiled_at": "2026-12-28T12:01:49.800Z",
   "season": "2026",
   "week": 16,
   "games_have_started": true,
@@ -45,12 +45,12 @@
       "written_at": "2026-12-25T21:13:55.000Z"
     },
     "trades": {
-      "report": "2026-12-25-trades.md",
+      "report": "2026-12-28-trades.md",
       "week": 16,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-25T21:13:55.000Z"
+      "written_at": "2026-12-28T12:01:42.868Z"
     },
     "inactives": {
       "report": "2026-12-27-inactives.md",
@@ -58,7 +58,7 @@
       "verdict": "Hold. No starter is out or downgraded; the official inactive lists for the 1:00pm ET games aren't posted yet.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-27T15:12:06.483Z"
+      "written_at": "2026-12-27T15:12:15.000Z"
     }
   },
   "actions": []
