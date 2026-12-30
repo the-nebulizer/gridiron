@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-30T15:46:27.525Z",
+  "compiled_at": "2026-12-30T18:15:01.391Z",
   "season": "2026",
   "week": 17,
   "games_have_started": true,
@@ -9,19 +9,19 @@
       "8228",
       "12527",
       "12526",
-      "13296",
+      "2449",
       "11604",
-      "8132",
+      "11655",
       "3163",
       "11792",
-      "LV"
+      "DEN"
     ],
     "bench": [
-      "11584",
-      "2449",
+      "13296",
       "4993",
+      "8132",
       "9229",
-      "DEN"
+      "LV"
     ],
     "reserve": [
       "4881"
@@ -31,124 +31,92 @@
     "waivers": {
       "report": "2026-12-30-waivers.md",
       "week": 17,
-      "verdict": "Won Week 16, 143.3 to 54.8, so Week 17 is the fifth-place game against amandaberry (about 43% to win). Free agency is open: add Tyrone Tracy Jr. for free, drop Bucky Irving (Out), and start Tracy at FLEX over Allgeier. Diggs over Douglas at receiver is a coin flip that leans Diggs.",
+      "verdict": "The Tracy Jr. add already went through — that part is done. New move: pick up Sione Vaki for free. He's the only healthy running back behind amandaberry's Jahmyr Gibbs (Questionable), who you play this week, and it costs nothing to take him off the board.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-30T15:46:27.278Z"
+      "written_at": "2026-12-30T18:14:10.339Z"
     },
     "lineup": {
-      "report": "2026-12-25-lineup.md",
-      "week": 16,
-      "verdict": "Hold. Your current lineup is still the model's best lineup — nothing to swap before Saturday's first kickoff. About a 70% chance to beat JackRAndrew.",
+      "report": "2026-12-30-lineup.md",
+      "week": 17,
+      "verdict": "Hold. Tyrone Tracy Jr. is already in at FLEX after this week's waiver move, and the full lineup is still the model's best one — about a 46% chance against amandaberry. Diggs (Questionable) stays in for now; watch Friday's report before Saturday's early kickoff.",
       "next_check": "Inactives, Sun 10am",
-      "stale": true,
-      "written_at": "2026-12-25T21:13:55.000Z"
+      "stale": false,
+      "written_at": "2026-12-30T18:14:39.959Z"
     },
     "trades": {
-      "report": "2026-12-28-trades.md",
-      "week": 16,
+      "report": "2026-12-30-trades.md",
+      "week": 17,
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
-      "stale": true,
-      "written_at": "2026-12-28T12:01:54.000Z"
+      "stale": false,
+      "written_at": "2026-12-30T18:14:46.995Z"
     },
     "inactives": {
-      "report": "2026-12-27-inactives.md",
-      "week": 16,
-      "verdict": "Hold. No starter is out or downgraded; the official inactive lists for the 1:00pm ET games aren't posted yet.",
+      "report": "2026-12-30-inactives.md",
+      "week": 17,
+      "verdict": "No games are underway or about to kick off right now, so there's no inactive list to check yet. Diggs' early game is Saturday and the full Week 17 slate runs Sunday — Thursday's lineup update and Sunday's regular check both come before kickoff.",
       "next_check": "Trades, Mon 7am",
-      "stale": true,
-      "written_at": "2026-12-27T15:12:15.000Z"
+      "stale": false,
+      "written_at": "2026-12-30T18:14:55.767Z"
     }
   },
   "actions": [
     {
-      "id": "waivers:add:11655",
+      "id": "waivers:add:11729",
       "source": "waivers",
       "report": "2026-12-30-waivers.md",
       "kind": "add",
       "week": 17,
-      "player": "11655",
-      "name": "Tyrone Tracy Jr.",
+      "player": "11729",
+      "name": "Sione Vaki",
       "pos": "RB",
-      "team": "NYG",
-      "drop": "11584",
-      "drop_name": "Bucky Irving",
+      "team": "DET",
+      "drop": "8132",
+      "drop_name": "Tyler Allgeier",
       "mode": "fcfs",
-      "value_note": "He has been sharing work (about 9 carries, half the snaps over three games), so the real gain is likely nearer 1–2 points than 3.5 — still the best FLEX option, at no cost.",
-      "displaces": "8132",
-      "displaces_name": "Tyler Allgeier",
+      "displaces": null,
+      "displaces_name": null,
       "evidence": {
-        "note": "Tracy is back from IR and sharing the Giants backfield with Cam Skattebo; Irving is listed Out and hasn't played since Week 14.",
-        "url": "https://sports.yahoo.com/nfl/articles/giants-tyrone-tracy-nearing-return-210256046.html",
+        "note": "Gibbs is Questionable and amandaberry's only bench back is Kenny Gainwell, who is on IR — Vaki is their one healthy fill-in at the position.",
+        "url": "https://heavy.com/sports/nfl/detroit-lions/pacheco-vaki-gibbs-out/",
         "as_of": "2026-12-30"
       },
       "consumes": [
-        "11584"
+        "8132"
       ],
       "urgency": "now",
-      "why": "Then start him at FLEX over Allgeier: about 11.4 at Dallas against 7.9. Free, first come first served, and Irving is Out.",
+      "why": "Denies amandaberry their only RB behind a Questionable Gibbs in our own game; free agency is open and Allgeier is the cheapest body to drop for it.",
       "case": {
-        "starts": "Starts over Tyler Allgeier at FLEX",
+        "starts": "Bench — RB5 behind Jaylen Warren, Ashton Jeanty, Tyrone Tracy Jr.",
         "tradeoff": {
           "net": "neutral",
           "fixes": [],
           "opens": []
         },
         "need": "RB: you have 4 — not thin · fixes nothing on the calendar",
-        "cost": "$0, first come first served · drops Bucky Irving (RB, bench, 17/g in 13 games)",
+        "cost": "$0, first come first served · drops Tyler Allgeier (RB, bench, 9.4/g in 15 games)",
         "later": "opens no holes",
-        "points": "+3.5 this week · +3.5 rest of season · +3.5 playoffs",
+        "points": "0 this week · 0 rest of season · 0 playoffs",
         "value": {
-          "this_week": 3.5,
-          "next_3": 3.5,
-          "rest_of_season": 3.5,
-          "playoffs": 3.5,
+          "this_week": 0,
+          "next_3": 0,
+          "rest_of_season": 0,
+          "playoffs": 0,
           "playoff_weeks": [
             {
               "week": 17,
-              "delta": 3.5
+              "delta": 0
             }
           ],
           "weeks": [
             {
               "week": 17,
-              "delta": 3.5
+              "delta": 0
             }
           ],
-          "by_week": [
-            {
-              "week": 17,
-              "delta": 3.5
-            }
-          ]
-        },
-        "override": "He has been sharing work (about 9 carries, half the snaps over three games), so the real gain is likely nearer 1–2 points than 3.5 — still the best FLEX option, at no cost."
-      }
-    },
-    {
-      "id": "waivers:start:2449",
-      "source": "waivers",
-      "report": "2026-12-30-waivers.md",
-      "kind": "start",
-      "week": 17,
-      "player": "2449",
-      "name": "Stefon Diggs",
-      "pos": "WR",
-      "team": "WAS",
-      "slot": "WR",
-      "for": "13296",
-      "for_name": "Caleb Douglas",
-      "consumes": [
-        "13296",
-        "2449"
-      ],
-      "urgency": "before_kickoff",
-      "deadline_label": "before Saturday's Washington game",
-      "why": "Coin flip that leans Diggs: 8.5 vs Jacksonville against Douglas's 7.1 vs Buffalo, whose offense is expected to score only 13. Diggs is Questionable; Thursday's run re-checks.",
-      "case": {
-        "starts": "Stefon Diggs in at WR, Caleb Douglas to the bench",
-        "need": "Caleb Douglas: healthy, MIA bye W6"
+          "by_week": []
+        }
       }
     }
   ]
