@@ -1,5 +1,5 @@
 {
-  "compiled_at": "2026-12-30T18:15:01.391Z",
+  "compiled_at": "2026-12-31T12:06:34.270Z",
   "season": "2026",
   "week": 17,
   "games_have_started": true,
@@ -34,15 +34,15 @@
       "verdict": "The Tracy Jr. add already went through — that part is done. New move: pick up Sione Vaki for free. He's the only healthy running back behind amandaberry's Jahmyr Gibbs (Questionable), who you play this week, and it costs nothing to take him off the board.",
       "next_check": "Lineup, Thu 7am",
       "stale": false,
-      "written_at": "2026-12-30T18:14:10.339Z"
+      "written_at": "2026-12-30T18:15:20.000Z"
     },
     "lineup": {
-      "report": "2026-12-30-lineup.md",
+      "report": "2026-12-31-lineup.md",
       "week": 17,
-      "verdict": "Hold. Tyrone Tracy Jr. is already in at FLEX after this week's waiver move, and the full lineup is still the model's best one — about a 46% chance against amandaberry. Diggs (Questionable) stays in for now; watch Friday's report before Saturday's early kickoff.",
+      "verdict": "Hold. The lineup is unchanged from Wednesday and still the model's best one — about a 44% chance against amandaberry. Diggs (Questionable) stays in for now, but his game kicks off Saturday, a day ahead of the rest of the slate, so the Douglas pivot has to be made before Saturday's kickoff, not Sunday's inactives check.",
       "next_check": "Inactives, Sun 10am",
       "stale": false,
-      "written_at": "2026-12-30T18:14:39.959Z"
+      "written_at": "2026-12-31T12:06:30.049Z"
     },
     "trades": {
       "report": "2026-12-30-trades.md",
@@ -50,7 +50,7 @@
       "verdict": "Hold. The Week 11 trade deadline has passed — no trade can be sent for the rest of the season.",
       "next_check": "Waivers, Tue 7am",
       "stale": false,
-      "written_at": "2026-12-30T18:14:46.995Z"
+      "written_at": "2026-12-30T18:15:20.000Z"
     },
     "inactives": {
       "report": "2026-12-30-inactives.md",
@@ -58,7 +58,7 @@
       "verdict": "No games are underway or about to kick off right now, so there's no inactive list to check yet. Diggs' early game is Saturday and the full Week 17 slate runs Sunday — Thursday's lineup update and Sunday's regular check both come before kickoff.",
       "next_check": "Trades, Mon 7am",
       "stale": false,
-      "written_at": "2026-12-30T18:14:55.767Z"
+      "written_at": "2026-12-30T18:15:20.000Z"
     }
   },
   "actions": [
